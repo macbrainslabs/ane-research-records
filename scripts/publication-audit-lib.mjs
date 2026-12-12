@@ -93,3 +93,15 @@ export function compareToGitTree(members, tree, readMember) {
   }
   return checked;
 }
+
+// The dataset index fixes the release day before Zenodo assigns a DOI.
+// CITATION.cff uses quoted ISO dates in this repository.
+export function verifyCitationDay(cff, releasedOn) {
+  assert.match(releasedOn, /^\d{4}-\d{2}-\d{2}$/, 'missing or malformed records index release day');
+  const instant = Date.parse(releasedOn + 'T00:00:00Z');
+  assert.ok(Number.isFinite(instant) && new Date(instant).toISOString().slice(0, 10) === releasedOn,
+    'invalid records index release day');
+  const fields = cff.split(/\r?\n/).filter(line => /^date-released\s*:/.test(line));
+  assert.deepEqual(fields, ['date-released: "' + releasedOn + '"'],
+    'CITATION.cff must have one date-released matching the latest records index entry');
+}

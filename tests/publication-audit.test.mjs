@@ -7,7 +7,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
   hashHex, gitBlobSha, parseSha256Sums, normalizeMembers,
-  archiveListing, archiveMember, compareToGitTree
+  archiveListing, archiveMember, compareToGitTree, verifyCitationDay
 } from '../scripts/publication-audit-lib.mjs';
 
 test('canonical Git blob SHA-1 calculation', () => {
@@ -82,4 +82,18 @@ test('real tar.gz and zip parsers read matching content and reject tampering', (
   } finally {
     fs.rmSync(scratch, { recursive:true, force:true });
   }
+});
+
+test('citation date is mandatory even before DOI registration and without a Zenodo date override', () => {
+  const day = '2026-12-12';
+  const field = 'date-released: "' + day + '"';
+  const beforeMint = 'version: "0.6.0"\n';
+  const correct = beforeMint + field + '\n';
+  verifyCitationDay(correct, day);
+  verifyCitationDay(correct + 'doi: "10.5281/zenodo.25135880"\n', day);
+  for (const bad of [beforeMint, correct + field, correct.replace(day, '2026-11-22'),
+    beforeMint + '# ' + field, beforeMint + '  ' + field]) {
+    assert.throws(() => verifyCitationDay(bad, day), /date-released/);
+  }
+  assert.throws(() => verifyCitationDay('date-released: "2026-02-30"', '2026-02-30'), /invalid/);
 });
