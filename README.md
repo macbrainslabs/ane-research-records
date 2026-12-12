@@ -76,7 +76,7 @@ See [Public evidence audit and limitations](docs/PUBLIC_EVIDENCE_AUDIT.md) for p
 
 ## How to cite
 
-Cite the version you used. See [CITATION.cff](CITATION.cff) and the [records index](records/index.json) for registered version DOIs.
+Cite the version you used. The DOI for **v0.6.0** is [10.5281/zenodo.25135880](https://doi.org/10.5281/zenodo.25135880). See [CITATION.cff](CITATION.cff) and the [records index](records/index.json) for registered version DOIs.
 
 The **Zenodo DOI for v0.1.0** is [10.5281/zenodo.23798037](https://doi.org/10.5281/zenodo.23798037); the [all-versions DOI](https://doi.org/10.5281/zenodo.23798036) resolves to the release family. The version-specific [GitHub release](https://github.com/macbrainslabs/ane-research-records/releases/tag/v0.1.0) is pinned to commit `257e54868c26bbb407199fe042f55c82b14b9cc5`. Zenodo and DataCite independently confirmed the record on 2026-10-30. The immutable tag/archive retain the pre-assignment metadata; this default branch records the subsequently verified DOI. In v0.1.0, only public curated summaries, not private experimental evidence, were archived.
 
