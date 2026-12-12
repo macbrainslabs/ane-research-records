@@ -1,0 +1,6 @@
+CONTEXT c256 positions=256 inputs=44 outputs=36 logitsSha256=8788cbc3eeffec0791d224738af57769498204b3effb2bedf7d211fe1bea3c12 nonFinite=0
+CONTEXT c512 positions=512 inputs=44 outputs=36 logitsSha256=255e477cd6bad4097ebc7fd347d3620c6a5615cca9c9e5bdae8efd4319543d0a nonFinite=0
+CONTEXT c1024 positions=1024 inputs=44 outputs=36 logitsSha256=4a98d4efcb9178444f320c932b9e1b78a3b4a7267d4cead8bd4b5f1e18887992 nonFinite=0
+CONTEXT c2048 positions=2048 inputs=44 outputs=36 logitsSha256=562c5f552d3f7fc7f5d7075eb60de459319a91d5f8a5a5735b2838b2749fd892 nonFinite=0
+CONTEXT c4096 positions=4096 inputs=44 outputs=36 logitsSha256=89bec073c7bad93ee5719fceaa26c795ca93b9380ab08e06ceae077d58683eb9 nonFinite=0
+MATRIX_COMPLETE contexts=5 steps=1 wallSeconds=267.399

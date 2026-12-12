@@ -1,0 +1,29 @@
+{
+  "freezeManifestSha256" : "3dd2d23c8cad5e081b98b2acebc42fcba7cddf2572aa3df7ca98c68549d8fef9",
+  "freezeTime" : "2026-12-11T03:47:56Z",
+  "frozen" : true,
+  "profileGit" : {
+    "clean" : true,
+    "commit" : "d1a505600f9426359b77af80bb499d7ce5a7a613",
+    "commitTime" : "2026-12-10T21:36:59-05:00",
+    "headCommit" : "d1a505600f9426359b77af80bb499d7ce5a7a613",
+    "repoRoot" : "/Users/nayte/.local/share/anvil/v060/ane-re",
+    "status" : "",
+    "tracked" : true
+  },
+  "profileHash" : "59b60b02f752d6221fbccc868d4143b81ec437c22b3d7742b5595c32b883b5bf",
+  "profilePath" : "/Users/nayte/.local/share/anvil/v060/ane-re/spi/cleanroom/profiles/lfm3-v060-strict-lut4-matrix-20261211.profile.json",
+  "schema" : "macbrains.research.cleanroom-freeze.v1",
+  "toolGit" : {
+    "clean" : true,
+    "commit" : "ed4822b07b3b0831ca1f79c7a711f062165f320a",
+    "commitTime" : "2026-11-17T11:30:53-05:00",
+    "headCommit" : "d1a505600f9426359b77af80bb499d7ce5a7a613",
+    "path" : "/Users/nayte/.local/share/anvil/v060/ane-re/spi/cleanroom/cleanroom.swift",
+    "provided" : true,
+    "repoRoot" : "/Users/nayte/.local/share/anvil/v060/ane-re",
+    "status" : "",
+    "tracked" : true
+  },
+  "toolSourceDeclared" : true
+}

@@ -1,0 +1,797 @@
+{
+  "computeUnits" : "cpuAndNeuralEngine",
+  "context" : "c512",
+  "inputCount" : 44,
+  "inputs" : [
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L0_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L10_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L10_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L11_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L12_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L12_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L13_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L14_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L14_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L15_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L16_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L16_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L17_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L18_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L18_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L19_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L1_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L20_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L20_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L21_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L22_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L22_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L23_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L2_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L2_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L3_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L4_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L4_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L5_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L6_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L6_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L7_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L8_k_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L8_v_cache",
+      "shape" : [
+        4,
+        512,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "L9_conv_win",
+      "shape" : [
+        6,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "zero-mask",
+      "name" : "attn_mask",
+      "shape" : [
+        1,
+        512
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "zero-mask",
+      "name" : "attn_mask_sw",
+      "shape" : [
+        1,
+        512
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "embed",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "kv_keep",
+      "shape" : [
+        1,
+        512,
+        1
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "kv_place",
+      "shape" : [
+        512,
+        1
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "rope_cos",
+      "shape" : [
+        1,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "rope_cos_sw",
+      "shape" : [
+        1,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "rope_sin",
+      "shape" : [
+        1,
+        128
+      ]
+    },
+    {
+      "dataType" : 65552,
+      "fill" : "one-pattern",
+      "name" : "rope_sin_sw",
+      "shape" : [
+        1,
+        128
+      ]
+    }
+  ],
+  "logits" : {
+    "bytes" : 512000,
+    "count" : 128000,
+    "dataType" : 65552,
+    "finiteCount" : 128000,
+    "nonFiniteCount" : 0,
+    "serialization" : "row-major float32 little-endian logical elements",
+    "sha256" : "255e477cd6bad4097ebc7fd347d3620c6a5615cca9c9e5bdae8efd4319543d0a",
+    "shape" : [
+      1,
+      128000,
+      1,
+      1
+    ]
+  },
+  "outputCount" : 36,
+  "outputs" : [
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L0_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L10_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L10_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L11_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L12_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L12_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L13_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L14_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L14_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L15_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L16_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L16_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L17_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L18_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L18_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L19_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L1_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L20_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L20_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L21_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L22_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L22_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L23_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L2_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L2_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L3_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L4_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L4_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L5_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L6_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L6_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L7_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L8_k_rope",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 512,
+      "dataType" : 65552,
+      "name" : "L8_v_heads",
+      "shape" : [
+        4,
+        1,
+        128
+      ]
+    },
+    {
+      "count" : 2048,
+      "dataType" : 65552,
+      "name" : "L9_bx",
+      "shape" : [
+        1,
+        2048
+      ]
+    },
+    {
+      "count" : 128000,
+      "dataType" : 65552,
+      "name" : "logits",
+      "shape" : [
+        1,
+        128000,
+        1,
+        1
+      ]
+    }
+  ],
+  "positions" : 512,
+  "schema" : "macbrains.lfm3-v060-matrix-run.v1",
+  "steps" : 1,
+  "verifiedFileCount" : 5,
+  "verifiedFilesSha256" : "e4394eacb66da377debcf52e11738e1837e87eed0fd41b995365aee3e4ca3c4f"
+}

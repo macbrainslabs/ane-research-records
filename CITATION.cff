@@ -12,6 +12,10 @@ keywords:
   - "Hugging Face"
   - "compute units"
   - "fp32 reference"
+  - "LFM3-1.7B"
+  - "LUT4"
+  - "MLComputePlan"
+  - "repeatability"
 title: "MacBrains Labs ANE Research Records"
 authors:
   - family-names: Wilson
@@ -19,8 +23,7 @@ authors:
     orcid: "https://orcid.org/0009-0003-4026-8212"
     affiliation: "Independent researcher"
     website: "https://macbrainslabs.org"
-version: "0.5.0"
-doi: "10.5281/zenodo.24449434"
+version: "0.6.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23798036"
@@ -40,8 +43,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24449434"
     description: "Version v0.5.0"
-date-released: "2026-11-22"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/macbrainslabs/ane-research-records"
 url: "https://macbrainslabs.org/research/"
-abstract: "Versioned, source-bound public research records. v0.5.0 adds: Published Qwen2.5-1.5B Core ML package against an fp32 reference of its original weights: the GPU output follows the reference for 7 tokens, the ANE output differs from the first token, and cpuOnly returns NaN. Scope: one Mac, the same chip, one published package, one prompt, compared with an fp32 CPU reference of the original weights. ANE execution is inferred from Core ML compute-plan placement. The cause of the differences is unknown, and the reference is not checked against PyTorch or transformers. No novelty claim."
+abstract: "Version 0.6.0 adds a study of LFM3-1.7B v0.2.0. Five fresh processes on a single Apple A18 Pro each ran the first forward pass with fixed synthetic tensors at each of five compiled widths (256, 512, 1024, 2048 and 4096). All 50 files matched the frozen baseline byte for byte. Each Core ML plan reports 1,756 operations with a Neural Engine preference and 3,511 without a preferred device. Placement is compiler metadata. Physical execution is inferred. This study covers one device and makes no performance, quality, power or novelty claim."

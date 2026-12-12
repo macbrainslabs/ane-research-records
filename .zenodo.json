@@ -1,8 +1,7 @@
 {
   "title": "MacBrains Labs ANE Research Records",
   "upload_type": "dataset",
-  "publication_date": "2026-11-22",
-  "description": "<p>Versioned, source-bound public research records from MacBrains Labs. Each version is a cumulative snapshot of the archive repository; v0.1.0 holds the original public measurement summaries, v0.2.0 the LFM3-1.7B layer-14 diagnostic record, v0.3.0 the ANERECore MIL parity record and v0.4.0 the Qwen2.5-1.5B Core ML compute-unit dispatch record. Version v0.5.0 adds the diagnostic record Published Qwen2.5-1.5B Core ML package against an fp32 reference of its original weights: the GPU output follows the reference for 7 tokens, the ANE output differs from the first token, and cpuOnly returns NaN in records/ane-record-e6d3d80e1ff7d9eb4614f6ad/.</p><p>Scope: same-chip, byte-reproducible on Apple A18 Pro (Mac17,5), macOS 27.3 (build 26C5047e), CoreML 3610.2.3; ANE execution INFERRED from Core ML compute-plan placement; no novelty claim. Hugging Face package NayteThaGreat/Qwen2.5-1.5B-Instruct-ANE at 7f9ab466 against an fp32 CPU reference of Qwen/Qwen2.5-1.5B-Instruct at 989aa798, one prompt, greedy. The cause is unknown; the reference is not checked against PyTorch or transformers. Same-chip reruns are repeatability only, not cross-device replication. Four setup profiles, each committed before its first counted run: 20 runs logged device-wide, all counted, all passed, all disclosed. The record measures a model package that MacBrains Labs itself published on Hugging Face.</p><p>Records are reviewed summaries, not peer-reviewed results. The reported measurements have not been independently replicated by this deposit. Reviewed package SHA-256 e6d3d80e1ff7d9eb4614f6ad693ea4121150c86d5ac9045f0b94dc4081731013; reviewed record SHA-256 0e4d88d1039eb946913ef1f36bd75144eb59f4f99bbeccfeecc5c385f550b02d.</p>",
+  "description": "<p>MacBrains Labs ANE Research Records is a cumulative dataset. Version v0.6.0 adds the study “LFM3-1.7B v0.2.0 on one Apple A18 Pro — identical outputs in 5 of 5 strict-LUT4 matrix runs”. The lab measured its own model release.</p><p>Five fresh processes on a single Apple A18 Pro each ran the first forward pass with fixed synthetic tensors at each of five compiled widths (256, 512, 1024, 2048 and 4096). All 50 files matched the frozen baseline byte for byte. Each Core ML plan reports 1,756 operations with a Neural Engine preference and 3,511 without a preferred device. Placement is compiler metadata. Physical execution is inferred. This study covers one device and makes no performance, quality, power or novelty claim.</p><p>Reviewed handoff SHA-256 7663c2bc987a7054b051087123614152064e11437f8a5029a353878d7fd01ff3. Record SHA-256 b97345084c03213e279c3a8153b0fe59f6d561bc91b01873f2646d7ec9dd1486. These measurements have not been independently replicated. This study has not undergone external peer review.</p>",
   "creators": [
     {
       "name": "Wilson, Nayte",
@@ -22,7 +21,11 @@
     "Model Intermediate Language",
     "Hugging Face",
     "compute units",
-    "fp32 reference"
+    "fp32 reference",
+    "LFM3-1.7B",
+    "LUT4",
+    "MLComputePlan",
+    "repeatability"
   ],
   "related_identifiers": [
     {
@@ -36,15 +39,25 @@
       "resource_type": "software"
     },
     {
-      "identifier": "https://macbrainslabs.org/research/records/ane-record-e6d3d80e1ff7d9eb4614f6ad/",
+      "identifier": "https://macbrainslabs.org/research/records/ane-record-7663c2bc987a7054b0510871/",
       "relation": "isDocumentedBy",
       "resource_type": "publication-other"
     },
     {
-      "identifier": "https://github.com/macbrainslabs/ane-research-records/tree/ane-record-e6d3d80e1ff7d9eb4614f6ad",
+      "identifier": "https://github.com/macbrainslabs/ane-research-records/tree/ane-record-7663c2bc987a7054b0510871",
       "relation": "isSupplementTo",
       "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/naytewilson/lfm3-1.7b-ane/releases/tag/v0.2.0",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24449434",
+      "relation": "isNewVersionOf",
+      "resource_type": "dataset"
     }
   ],
-  "version": "v0.5.0"
+  "version": "v0.6.0"
 }

@@ -1,0 +1,131 @@
+{
+  "build" : {
+    "baselineRunnerSha256" : "",
+    "commit" : "78b91ea5e047558b8ab34a8770a3188d4c452bf4",
+    "rebuilt" : true,
+    "rebuiltMatchesBaselineBinary" : false,
+    "rebuiltRunnerSha256" : "8b4ebf363fc206bafedd5f6157a9378d006a6e84c52e9427ee44f12d4d4392f9",
+    "repo" : "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-repo",
+    "sourceBlobSha256" : {
+      "comparator_copy_runner.swift" : "04999e4606df22f8b48b6ff56dc5f1addfff6348277f2eb33517473fc271b8c2"
+    },
+    "swiftcArgs" : [
+      "-O"
+    ]
+  },
+  "claimScope" : "Deterministic, source-rebuilt, same-chip / same-OS-build replication with recorded environment. NOT cross-device and NOT a hardware execution trace; ANE placement is Core ML compute-plan assignment.",
+  "comparison" : {
+    "baselineIndex" : "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/baseline-index.json",
+    "byteIdentical" : false,
+    "differing" : 1,
+    "diffs" : [
+      "run-001: DIFF c256/logits.f32le want=8788cbc3eeffec0791d224738af57769498204b3effb2bedf7d211fe1bea3c12 got=df9c7a07be8779893bcaf9cca4b1317048bf3acfc6e03e1f64f619b6bdb2ed12"
+    ],
+    "identical" : 9,
+    "missing" : 0,
+    "scope" : "all runs of this set"
+  },
+  "criterion" : "Comparator sensitivity control only: a synthetic source-rebuilt copy runner reproduces the ten compared output files copied from counted run-001 with exactly one byte perturbed in c256/logits.f32le; the production cleanroom byte-comparison path must flag exactly that file as different against the frozen v0.6.0 baseline. This is not a model execution, not a replication measurement, and not a counted run of the v0.6.0 publication profile.",
+  "crossDeviceReplication" : false,
+  "device" : {
+    "chip" : "Apple A18 Pro",
+    "coreMLBundleVersion" : "3610.2.3",
+    "hwModel" : "Mac17,5",
+    "osBuild" : "26C60",
+    "osVersion" : "27.3"
+  },
+  "e5CacheStateBefore" : {
+    "fileCount" : 0,
+    "listingSha256" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "path" : "/Users/nayte/Library/Caches/com.apple.e5rt.e5bundlecache"
+  },
+  "executionLog" : {
+    "deviceWide" : true,
+    "path" : "/Users/nayte/.local/state/anvil/execution-log/47acdfef9d60bbfb9b8483242019cb04d02070e1d9237d03c6d9887e9458c6b3.jsonl",
+    "runCompleted" : 1,
+    "runStarted" : 1,
+    "sha256" : "b4074bad8122883cf0d430f3f60aeb9799dce163267cd89a0efa1108f1dc1ef7",
+    "startedWithoutCompletion" : 0,
+    "unparseableLines" : 0
+  },
+  "expected" : {
+    "byteIdenticalToBaseline" : false,
+    "hypothesis" : "Exactly one of the ten compared files differs from the frozen baseline because exactly one byte was perturbed after copying; both the cleanroom comparator and the independent recompute must report NOT_BYTE_IDENTICAL with differingFileCount 1.",
+    "limits" : "This control exercises only byte-comparison sensitivity. The synthetic runner performs no model execution and makes no ANE, numerical, performance, or scientific replication claim."
+  },
+  "freeze" : {
+    "committedProfileBlobSha256" : "47acdfef9d60bbfb9b8483242019cb04d02070e1d9237d03c6d9887e9458c6b3",
+    "freezeManifestSha256" : "9d7b6853738660fdc4b918511e8f9bdade9db8c97c933049e81c6bc7960524c5",
+    "freezeTime" : "2026-12-12T12:37:09Z",
+    "headCommit" : "07b84036d990b793ef1352312f7846688ce8fc1e",
+    "profileCommit" : "07b84036d990b793ef1352312f7846688ce8fc1e",
+    "profileCommitTime" : "2026-12-12T07:37:08-05:00",
+    "toolCommit" : "ed4822b07b3b0831ca1f79c7a711f062165f320a",
+    "toolCommitTime" : "2026-11-17T11:30:53-05:00",
+    "toolSourceDeclared" : true
+  },
+  "frozen" : true,
+  "generatedAt" : "2026-12-12T12:37:08Z",
+  "memoryPressureBefore" : "System-wide memory free percentage: 62%",
+  "permittedModifications" : [
+    "The synthetic copy runner copies the fixed prepared perturbed dump into the cleanroom dump directory; no model, fixture, input spec, baseline index, or comparator implementation is modified."
+  ],
+  "profileHash" : "47acdfef9d60bbfb9b8483242019cb04d02070e1d9237d03c6d9887e9458c6b3",
+  "profileId" : "lfm3-v060-comparator-control-20261212",
+  "receiptSelfHash" : "f73db397b0c7f6960b100c01956c5f606a8e56ad795282c3cb46d9d028adfdf5",
+  "receiptSha256" : "af49740ef7243df651345e110408b2c47b4bc53b968648467e7d2e2979062ab5",
+  "run" : {
+    "computeUnits" : "cpuAndNeuralEngine",
+    "exitCode" : 0,
+    "fixture" : "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/perturbed-dump",
+    "logTail" : "COMPARATOR_CONTROL_COPY entries=5 source=/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/perturbed-dump",
+    "note" : "last run of the set; every run is in set.runs",
+    "planSummary" : "",
+    "runDir" : "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-set/run-001",
+    "runStartedAt" : "2026-12-12T12:37:12.609Z",
+    "sandbox" : false,
+    "tokens" : "1",
+    "tsv" : "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/matrix-input.v0.2.0.json",
+    "wallSeconds" : 0
+  },
+  "runAccounting" : {
+    "countedRuns" : 1,
+    "preFreezeRunsNotCounted" : 0,
+    "thisRunCounted" : true,
+    "totalRuns" : 1
+  },
+  "runIndex" : 1,
+  "runs" : [
+    {
+      "counted" : true,
+      "index" : 1,
+      "passed" : false,
+      "runStartedAt" : "2026-12-12T12:37:12.609Z"
+    }
+  ],
+  "sameChipCleanRoom" : true,
+  "schema" : "macbrains.research.cleanroom-replication.v1",
+  "set" : {
+    "complete" : true,
+    "freezeReverifiedBeforeEachRun" : true,
+    "runnerSha256" : "8b4ebf363fc206bafedd5f6157a9378d006a6e84c52e9427ee44f12d4d4392f9",
+    "runs" : [
+      {
+        "byteIdentical" : false,
+        "differing" : 1,
+        "exitCode" : 0,
+        "identical" : 9,
+        "missing" : 0,
+        "planSummary" : "",
+        "runDir" : "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-set/run-001",
+        "runIndex" : 1,
+        "runStartedAt" : "2026-12-12T12:37:12.609Z",
+        "wallSeconds" : 0
+      }
+    ],
+    "runsExecuted" : 1,
+    "runsRequested" : 1,
+    "stopReason" : ""
+  },
+  "verdict" : "NOT_BYTE_IDENTICAL"
+}
