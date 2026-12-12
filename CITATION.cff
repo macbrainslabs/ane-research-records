@@ -24,6 +24,7 @@ authors:
     affiliation: "Independent researcher"
     website: "https://macbrainslabs.org"
 version: "0.6.0"
+doi: "10.5281/zenodo.25135880"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23798036"
@@ -43,6 +44,10 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24449434"
     description: "Version v0.5.0"
+  - type: doi
+    value: "10.5281/zenodo.25135880"
+    description: "Version v0.6.0"
+date-released: "2026-12-12"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/macbrainslabs/ane-research-records"
 url: "https://macbrainslabs.org/research/"
