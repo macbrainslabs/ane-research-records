@@ -1,0 +1,27 @@
+{
+  "schema": "macbrains.research.independent-computeplan-audit.v1",
+  "modelPath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c2048/seg01_dev.mlmodelc",
+  "computeUnits": "cpuAndNeuralEngine",
+  "totalOperations": 5267,
+  "deviceCounts": {
+    "neuralEngine": 1756,
+    "none": 3511
+  },
+  "operationTypeDeviceCounts": {
+    "const|none": 3368,
+    "ios16.reduce_sum|neuralEngine": 13,
+    "ios18.add|neuralEngine": 138,
+    "ios18.concat|neuralEngine": 154,
+    "ios18.constexpr_lut_to_dense|none": 143,
+    "ios18.conv|neuralEngine": 154,
+    "ios18.layer_norm|neuralEngine": 119,
+    "ios18.matmul|neuralEngine": 44,
+    "ios18.mul|neuralEngine": 563,
+    "ios18.reshape|neuralEngine": 268,
+    "ios18.slice_by_index|neuralEngine": 202,
+    "ios18.softmax|neuralEngine": 11,
+    "ios18.tanh|neuralEngine": 35,
+    "ios18.transpose|neuralEngine": 55
+  },
+  "operationTable": {"path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/op-table-c2048.tsv", "sha256": "4a52b537d1dca90383704bebbe9ec28e26bfbabce2d5b92e55ac1b78f7fc8ff0", "format": "ordinal<TAB>path<TAB>operator<TAB>preferredDevice<TAB>costWeight<LF>"}
+}

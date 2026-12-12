@@ -1,0 +1,41 @@
+{
+  "id": "lfm3-v060-strict-lut4-matrix-20261211",
+  "criterion": "Published LFM3-1.7B strict-LUT4 Core ML release naytewilson/lfm3-1.7b-ane v0.2.0, five compiled context bundles (256, 512, 1024, 2048, 4096 positions), lfm3_v060_matrix_runner under Core ML cpuAndNeuralEngine, one deterministic synthetic first-position forward invocation per context in each fresh process: every counted matrix run byte-identical to the pre-freeze baseline",
+  "mode": "replication-set",
+  "source": {
+    "rebuild": true,
+    "repo": "/Users/nayte/.local/share/anvil/v060/ane-re",
+    "commit": "981ade7e8eae6e528b19a3063f26001d75d2fb9e",
+    "probeFiles": ["spi/lfm3_v060/lfm3_v060_matrix_runner.swift"],
+    "mainFile": "lfm3_v060_matrix_runner.swift",
+    "swiftcArgs": ["-O"],
+    "baselineRunnerSha": "55eaa4ccb7323dbdc98b3ccf60ba12f984b335d9445586ee4d1cc326d14adb04"
+  },
+  "run": {
+    "argvMode": "v060-matrix@9279a9bcc41687352668c21bd2143a098277b2f5326279b1ea53f47ddc23fd90",
+    "fixture": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0",
+    "tsv": "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/matrix-input.v0.2.0.json",
+    "tokens": "1",
+    "computeUnits": "cpuAndNeuralEngine",
+    "fixtureSha256": "9279a9bcc41687352668c21bd2143a098277b2f5326279b1ea53f47ddc23fd90",
+    "fixtureShaMethod": "sha256 of the committed matrix-input spec JSON, not a whole-directory hash; the runner verifies the spec byte hash embedded in argvMode and every compiled-model byte it reads before execution",
+    "tsvSha256": "9279a9bcc41687352668c21bd2143a098277b2f5326279b1ea53f47ddc23fd90"
+  },
+  "baseline": {
+    "indexJson": "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/baseline-index.json",
+    "indexSha256": "b0086555cbbf1369d06d8a1d35f36e6f3954c999caf161c614c8006d72c7c351",
+    "indexJsonSha256": "b0086555cbbf1369d06d8a1d35f36e6f3954c999caf161c614c8006d72c7c351",
+    "note": "One uncounted pre-freeze full-matrix run by a runner compiled with xcrun swiftc -O from source.commit; the raw baseline outputs and build/run logs are retained under /Users/nayte/.local/share/anvil/v060/prefreeze and copied into the evidence package"
+  },
+  "isolation": {"sandboxExec": false},
+  "deviceScope": {"chip": "Apple A18 Pro", "hwModel": "Mac17,5", "osVersion": "27.3", "osBuild": "26C60", "coreMLBundleVersion": "3610.2.3"},
+  "expected": {
+    "byteIdenticalToBaseline": true,
+    "hypothesis": "Each counted fresh-process matrix run produces the same ten compared files (logits.f32le and result.json for each of five context widths) as the frozen pre-freeze baseline",
+    "placement": "Core ML compute-plan preferred-device placement is captured separately with the committed spi/state_placement.swift tool; ANE execution is INFERRED from compiler placement, not physically traced",
+    "limits": "This profile measures deterministic synthetic first-position forward execution only. It does not measure tokenizer or embedding-table execution, autoregressive decode quality, filled-cache decode at positions 256-4096, power/ANE rail activity, or cross-device replication."
+  },
+  "permittedModifications": [
+    "None: runner source commit, matrix spec, compiled fixture bytes, synthetic input construction, decode steps and compute units are fixed by this profile; each counted matrix run must be byte-identical to the baseline."
+  ]
+}

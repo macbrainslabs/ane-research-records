@@ -1,0 +1,204 @@
+{
+  "build" : {
+    "baselineRunnerSha256" : "55eaa4ccb7323dbdc98b3ccf60ba12f984b335d9445586ee4d1cc326d14adb04",
+    "commit" : "981ade7e8eae6e528b19a3063f26001d75d2fb9e",
+    "rebuilt" : true,
+    "rebuiltMatchesBaselineBinary" : true,
+    "rebuiltRunnerSha256" : "55eaa4ccb7323dbdc98b3ccf60ba12f984b335d9445586ee4d1cc326d14adb04",
+    "repo" : "/Users/nayte/.local/share/anvil/v060/ane-re",
+    "sourceBlobSha256" : {
+      "spi/lfm3_v060/lfm3_v060_matrix_runner.swift" : "30c23635a87d1e012732f9cda1d5b584fe91c4e4675d9a54db0723c20aefc504"
+    },
+    "swiftcArgs" : [
+      "-O"
+    ]
+  },
+  "claimScope" : "Deterministic, source-rebuilt, same-chip / same-OS-build replication with recorded environment. NOT cross-device and NOT a hardware execution trace; ANE placement is Core ML compute-plan assignment.",
+  "comparison" : {
+    "baselineIndex" : "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/baseline-index.json",
+    "byteIdentical" : true,
+    "differing" : 0,
+    "diffs" : [
+
+    ],
+    "identical" : 50,
+    "missing" : 0,
+    "scope" : "all runs of this set"
+  },
+  "criterion" : "Published LFM3-1.7B strict-LUT4 Core ML release naytewilson/lfm3-1.7b-ane v0.2.0, five compiled context bundles (256, 512, 1024, 2048, 4096 positions), lfm3_v060_matrix_runner under Core ML cpuAndNeuralEngine, one deterministic synthetic first-position forward invocation per context in each fresh process: every counted matrix run byte-identical to the pre-freeze baseline",
+  "crossDeviceReplication" : false,
+  "device" : {
+    "chip" : "Apple A18 Pro",
+    "coreMLBundleVersion" : "3610.2.3",
+    "hwModel" : "Mac17,5",
+    "osBuild" : "26C60",
+    "osVersion" : "27.3"
+  },
+  "e5CacheStateBefore" : {
+    "fileCount" : 0,
+    "listingSha256" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "path" : "/Users/nayte/Library/Caches/com.apple.e5rt.e5bundlecache"
+  },
+  "executionLog" : {
+    "deviceWide" : true,
+    "path" : "/Users/nayte/.local/state/anvil/execution-log/59b60b02f752d6221fbccc868d4143b81ec437c22b3d7742b5595c32b883b5bf.jsonl",
+    "runCompleted" : 5,
+    "runStarted" : 5,
+    "sha256" : "e85acbd8215b792ae15f70b15238839a144fbc7dc7ba3088b8caca0219e08b41",
+    "startedWithoutCompletion" : 0,
+    "unparseableLines" : 0
+  },
+  "expected" : {
+    "byteIdenticalToBaseline" : true,
+    "hypothesis" : "Each counted fresh-process matrix run produces the same ten compared files (logits.f32le and result.json for each of five context widths) as the frozen pre-freeze baseline",
+    "limits" : "This profile measures deterministic synthetic first-position forward execution only. It does not measure tokenizer or embedding-table execution, autoregressive decode quality, filled-cache decode at positions 256-4096, power/ANE rail activity, or cross-device replication.",
+    "placement" : "Core ML compute-plan preferred-device placement is captured separately with the committed spi/state_placement.swift tool; ANE execution is INFERRED from compiler placement, not physically traced"
+  },
+  "freeze" : {
+    "committedProfileBlobSha256" : "59b60b02f752d6221fbccc868d4143b81ec437c22b3d7742b5595c32b883b5bf",
+    "freezeManifestSha256" : "3dd2d23c8cad5e081b98b2acebc42fcba7cddf2572aa3df7ca98c68549d8fef9",
+    "freezeTime" : "2026-12-11T03:47:56Z",
+    "headCommit" : "d1a505600f9426359b77af80bb499d7ce5a7a613",
+    "profileCommit" : "d1a505600f9426359b77af80bb499d7ce5a7a613",
+    "profileCommitTime" : "2026-12-10T21:36:59-05:00",
+    "toolCommit" : "ed4822b07b3b0831ca1f79c7a711f062165f320a",
+    "toolCommitTime" : "2026-11-17T11:30:53-05:00",
+    "toolSourceDeclared" : true
+  },
+  "frozen" : true,
+  "generatedAt" : "2026-12-11T03:47:07Z",
+  "memoryPressureBefore" : "System-wide memory free percentage: 41%",
+  "permittedModifications" : [
+    "None: runner source commit, matrix spec, compiled fixture bytes, synthetic input construction, decode steps and compute units are fixed by this profile; each counted matrix run must be byte-identical to the baseline."
+  ],
+  "profileHash" : "59b60b02f752d6221fbccc868d4143b81ec437c22b3d7742b5595c32b883b5bf",
+  "profileId" : "lfm3-v060-strict-lut4-matrix-20261211",
+  "receiptSelfHash" : "fdb2d98974a0673b821b16a41e7c76a633db350c1b8018fbbdfe2a70e5075a0d",
+  "receiptSha256" : "9fbcc62593d221848f9edff8e4de4657b0c3d40166e00156e8bc1017a3313541",
+  "run" : {
+    "computeUnits" : "cpuAndNeuralEngine",
+    "exitCode" : 0,
+    "fixture" : "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0",
+    "logTail" : "CONTEXT c2048 positions=2048 inputs=44 outputs=36 logitsSha256=562c5f552d3f7fc7f5d7075eb60de459319a91d5f8a5a5735b2838b2749fd892 nonFinite=0 | CONTEXT c4096 positions=4096 inputs=44 outputs=36 logitsSha256=89bec073c7bad93ee5719fceaa26c795ca93b9380ab08e06ceae077d58683eb9 nonFinite=0 | MATRIX_COMPLETE contexts=5 steps=1 wallSeconds=327.785",
+    "note" : "last run of the set; every run is in set.runs",
+    "planSummary" : "",
+    "runDir" : "/Users/nayte/.local/state/anvil/rerun-sets/live/1780bc5cef7732fe7a0f37f235db7804aa4a6a3fc20292caf493128fdd6fd5a0/set/run-005",
+    "runStartedAt" : "2026-12-11T05:55:39.164Z",
+    "sandbox" : false,
+    "tokens" : "1",
+    "tsv" : "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/matrix-input.v0.2.0.json",
+    "wallSeconds" : 328
+  },
+  "runAccounting" : {
+    "countedRuns" : 5,
+    "preFreezeRunsNotCounted" : 0,
+    "thisRunCounted" : true,
+    "totalRuns" : 5
+  },
+  "runIndex" : 5,
+  "runs" : [
+    {
+      "counted" : true,
+      "index" : 1,
+      "passed" : true,
+      "runStartedAt" : "2026-12-11T03:54:11.208Z"
+    },
+    {
+      "counted" : true,
+      "index" : 2,
+      "passed" : true,
+      "runStartedAt" : "2026-12-11T05:27:47.186Z"
+    },
+    {
+      "counted" : true,
+      "index" : 3,
+      "passed" : true,
+      "runStartedAt" : "2026-12-11T05:40:20.787Z"
+    },
+    {
+      "counted" : true,
+      "index" : 4,
+      "passed" : true,
+      "runStartedAt" : "2026-12-11T05:50:27.284Z"
+    },
+    {
+      "counted" : true,
+      "index" : 5,
+      "passed" : true,
+      "runStartedAt" : "2026-12-11T05:55:39.164Z"
+    }
+  ],
+  "sameChipCleanRoom" : true,
+  "schema" : "macbrains.research.cleanroom-replication.v1",
+  "set" : {
+    "complete" : true,
+    "freezeReverifiedBeforeEachRun" : true,
+    "runnerSha256" : "55eaa4ccb7323dbdc98b3ccf60ba12f984b335d9445586ee4d1cc326d14adb04",
+    "runs" : [
+      {
+        "byteIdentical" : true,
+        "differing" : 0,
+        "exitCode" : 0,
+        "identical" : 10,
+        "missing" : 0,
+        "planSummary" : "",
+        "runDir" : "/Users/nayte/.local/state/anvil/rerun-sets/live/1780bc5cef7732fe7a0f37f235db7804aa4a6a3fc20292caf493128fdd6fd5a0/set/run-001",
+        "runIndex" : 1,
+        "runStartedAt" : "2026-12-11T03:54:11.208Z",
+        "wallSeconds" : 5567
+      },
+      {
+        "byteIdentical" : true,
+        "differing" : 0,
+        "exitCode" : 0,
+        "identical" : 10,
+        "missing" : 0,
+        "planSummary" : "",
+        "runDir" : "/Users/nayte/.local/state/anvil/rerun-sets/live/1780bc5cef7732fe7a0f37f235db7804aa4a6a3fc20292caf493128fdd6fd5a0/set/run-002",
+        "runIndex" : 2,
+        "runStartedAt" : "2026-12-11T05:27:47.186Z",
+        "wallSeconds" : 623
+      },
+      {
+        "byteIdentical" : true,
+        "differing" : 0,
+        "exitCode" : 0,
+        "identical" : 10,
+        "missing" : 0,
+        "planSummary" : "",
+        "runDir" : "/Users/nayte/.local/state/anvil/rerun-sets/live/1780bc5cef7732fe7a0f37f235db7804aa4a6a3fc20292caf493128fdd6fd5a0/set/run-003",
+        "runIndex" : 3,
+        "runStartedAt" : "2026-12-11T05:40:20.787Z",
+        "wallSeconds" : 486
+      },
+      {
+        "byteIdentical" : true,
+        "differing" : 0,
+        "exitCode" : 0,
+        "identical" : 10,
+        "missing" : 0,
+        "planSummary" : "",
+        "runDir" : "/Users/nayte/.local/state/anvil/rerun-sets/live/1780bc5cef7732fe7a0f37f235db7804aa4a6a3fc20292caf493128fdd6fd5a0/set/run-004",
+        "runIndex" : 4,
+        "runStartedAt" : "2026-12-11T05:50:27.284Z",
+        "wallSeconds" : 266
+      },
+      {
+        "byteIdentical" : true,
+        "differing" : 0,
+        "exitCode" : 0,
+        "identical" : 10,
+        "missing" : 0,
+        "planSummary" : "",
+        "runDir" : "/Users/nayte/.local/state/anvil/rerun-sets/live/1780bc5cef7732fe7a0f37f235db7804aa4a6a3fc20292caf493128fdd6fd5a0/set/run-005",
+        "runIndex" : 5,
+        "runStartedAt" : "2026-12-11T05:55:39.164Z",
+        "wallSeconds" : 328
+      }
+    ],
+    "runsExecuted" : 5,
+    "runsRequested" : 5,
+    "stopReason" : ""
+  },
+  "verdict" : "REPLICATED_SAME_CHIP_BYTE_IDENTICAL"
+}

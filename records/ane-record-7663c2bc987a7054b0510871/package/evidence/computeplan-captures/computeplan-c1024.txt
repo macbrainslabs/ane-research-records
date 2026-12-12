@@ -1,0 +1,16 @@
+model: seg01_dev.mlmodelc   units=.cpuAndNeuralEngine
+=== STATE MACHINERY (the question) ===
+  read_state (absent)
+  slice_update (absent)
+  write_state (absent)
+  coreml_update_state (absent)
+=== ops Opus read as 'concat-cache' ===
+  slice_by_index (absent)
+  tile (absent)
+  select (absent)
+  concat (absent)
+=== ALL op types matching state/slice/read/write/update (real prefixed names) ===
+  ios18.slice_by_index count=202   ANE=202   costW=0.000
+=== grand tally: COUNT vs COST-WEIGHT by device ===
+  ANE count=1756  (33.3%)   costW=0.135 (100.0%)
+  nil count=3511  (66.7%)   costW=0.000 (0.0%)

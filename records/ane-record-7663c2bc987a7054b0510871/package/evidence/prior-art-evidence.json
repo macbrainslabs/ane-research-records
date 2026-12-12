@@ -1,0 +1,69 @@
+{
+  "schema": "macbrains.research.prior-art-evidence.v1",
+  "record": "ANE research record v0.6.0 rebuild (LFM3-1.7B pruned strict-LUT4 Core ML deterministic matrix replication)",
+  "generatedAt": "2026-12-11T02:55:00Z",
+  "method": "manual literature search (web search, standard mode), 6 distinct queries across the claim space; results recorded by title and URL as the search returned them. Not an automated reproducible searcher; a manual first-pass prior-art pass. Pages were not read in full.",
+  "planned": 6,
+  "completed": 6,
+  "searchesPlanned": 6,
+  "searchesCompleted": 6,
+  "noveltyClaim": false,
+  "noveltyStatus": "UNCLAIMED",
+  "queries": [
+    {
+      "q": "LFM3 Liquid Foundation Models Core ML Apple Neural Engine quantization",
+      "key": [
+        "github.com/naytewilson/lfm3-1.7b-ane — LFM3-1.7B (pruned, 4-bit) on the Apple Neural Engine early release",
+        "mashbox.gg/docs/models/lfm3-1-7b-coreml — LFM3-1.7B on the Apple Neural Engine",
+        "huggingface.co/vladimir94/lfm3-omni-2b-ane-coreml — LFM3-Omni-2B Core ML / Apple Neural Engine",
+        "github.com/AJ-Gonzalez/LoNE — LFM3 and LFM2.5 on the Apple Neural Engine via Core ML"
+      ]
+    },
+    {
+      "q": "coremltools 4-bit lookup table palettization quantization weights neural network",
+      "key": [
+        "apple.github.io/coremltools/docs-guides/source/opt-palettization-overview.html — Palettization Overview",
+        "apple.github.io/coremltools/docs/source/coremltools.optimize.coreml.palettization.html — palettize_weights API",
+        "apple.github.io/coremltools/docs-guides/source/opt-workflow.html — Optimization Workflow",
+        "apple.github.io/coremltools/docs/source/coremltools.optimize.coreml.quantization.html — linear weight quantization API"
+      ]
+    },
+    {
+      "q": "Core ML MLComputePlan preferred device Apple Neural Engine op placement",
+      "key": [
+        "developer.apple.com/documentation/coreml/mlcomputeplandeviceusage — MLComputePlanDeviceUsage",
+        "livebook.manning.com/learn/concepts/mlcomputeplan--api-element/quantization-and-fast-inference — MLComputePlan in Quantization and Fast Inference",
+        "developer.apple.com Core ML performance report documentation — analyzing a Core ML model's performance in Xcode",
+        "github.com/FluidInference/FluidAudio ANE_Profiler.md — preferredComputeDevice op-count methodology"
+      ]
+    },
+    {
+      "q": "Apple Neural Engine deterministic inference byte reproducible Core ML same device",
+      "key": [
+        "ane-guide.readthedocs.io/en/latest/part-1-machine/03-numerics.html — ANE numerics and bit-determinism measurements",
+        "github.com/WeiHanTu/inference-probe — Core ML inference-validation harness and byte-reproduction fixtures",
+        "github.com/apple/coremltools/issues/1023 — Neural Engine differs a lot from CPU result",
+        "zenodo.org/records/23485560 — Backend-Sensitive Numerical Differences and Discrete Decisions in Core ML"
+      ]
+    },
+    {
+      "q": "Core ML stateful model key value cache LLM context length Apple Neural Engine",
+      "key": [
+        "machinelearning.apple.com/research/core-ml-on-device-llama — On Device Llama 3.1 with Core ML",
+        "huggingface.co/blog/mistral-coreml — Running Mistral 7B with Core ML",
+        "alvaro-videla.com/ane-book/05-stateful-kv-cache.html — Stateful KV Cache",
+        "github.com/mattmireles/magenta-realtime-2-iphone docs/stateful-kv-coreml.md — stateful KV cache notes"
+      ]
+    },
+    {
+      "q": "LFM2 Core ML Apple Neural Engine ANE implementation GitHub",
+      "key": [
+        "github.com/john-rocky/CoreML-LLM docs/LFM2_CONVERSION_FINDINGS.md — LFM2/LFM2.5 conversion Mac ANE findings",
+        "github.com/john-rocky/coreml-llm — On-device LLMs on the Apple Neural Engine",
+        "github.com/john-rocky/CoreML-LLM commit 6168506 — LFM2.5 350M implementation",
+        "github.com/AJ-Gonzalez/LoNE — LFM3/LFM2.5 ANE implementation and precision findings"
+      ]
+    }
+  ],
+  "conclusion": "Prior work and public documentation already cover Core ML palettization, MLComputePlan preferred-device inspection, same-device ANE bit determinism, backend-sensitive numerics, stateful KV-cache execution, and other LFM2/LFM3 Core ML/ANE implementations. No result found measures this exact published strict-LUT4 release under this exact frozen five-context deterministic matrix profile on this exact OS build; that observation is not a novelty claim. Novelty UNCLAIMED."
+}

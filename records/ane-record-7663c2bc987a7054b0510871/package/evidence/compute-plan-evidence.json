@@ -1,0 +1,545 @@
+{
+  "schema": "macbrains.research.compute-plan-evidence.v1",
+  "generatedAt": "2026-12-12T12:59:46.574Z",
+  "generatedBy": {
+    "tool": "make-compute-plan-evidence.mjs",
+    "host": "Neo",
+    "lane": "v0.6.0 publication rebuild"
+  },
+  "subjectClaim": {
+    "preferredAneOperationsPerContextBundle": 1756,
+    "noPreferredDeviceOperationsPerContextBundle": 3511,
+    "contextBundles": [
+      "c256",
+      "c512",
+      "c1024",
+      "c2048",
+      "c4096"
+    ],
+    "exactMeaning": "Counts of MLComputePlan operations by preferred-device label under .cpuAndNeuralEngine. 'Preferred ANE placement' is compiler placement metadata, not a physical trace of hardware execution."
+  },
+  "captureTool": {
+    "sourcePath": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement.swift",
+    "sourceSha256": "4d08c8291c074c6890615e9ef178dcc74a43a1cf1e2816a248179244458ab3bc",
+    "binaryPath": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement",
+    "binarySha256": "dbfe853e9b194358945cbef6ae2635f317a95898a3eb714aebfdaae58d71e9d6",
+    "git": {
+      "repo": "/Users/nayte/.local/share/anvil/v060/ane-re",
+      "relPath": "spi/state_placement.swift",
+      "commit": "6ccf7529098fad9577538c8110880a38cf5506ea",
+      "committerTime": "2026-06-24T00:42:41-04:00",
+      "committedBlobSha256": "4d08c8291c074c6890615e9ef178dcc74a43a1cf1e2816a248179244458ab3bc",
+      "committedBeforeFreeze": true
+    },
+    "buildCheck": {
+      "rebuiltBinarySha256": "43fb7a5860d0c9398e3338ac5f89240a208559441d4e67c3886af47a1d512a50",
+      "rebuiltMatchesPrefreezeBinary": false,
+      "note": "Swift linker output is not byte-reproducible here; the exact prefreeze binary hash is recorded and the same binary re-produced byte-identical captures on 2026-12-12."
+    }
+  },
+  "frozenMatrixInputSpec": {
+    "path": "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/matrix-input.v0.2.0.json",
+    "sha256": "9279a9bcc41687352668c21bd2143a098277b2f5326279b1ea53f47ddc23fd90",
+    "note": "This committed spec binds each release archive, extracted source-package file, and compiled .mlmodelc file by sha256; its hash is embedded in the counted runner invocation mode.",
+    "spec": {
+      "schema": "macbrains.lfm3-v060-matrix-input.v1",
+      "release": {
+        "repository": "naytewilson/lfm3-1.7b-ane",
+        "tag": "v0.2.0",
+        "sha256sumsPath": "assets/SHA256SUMS",
+        "sha256sumsSha256": "c72825c8336718538adc0f7017b2414d6c7eea5edb46938b38e6b8e05ab13e1a"
+      },
+      "runnerTarAsset": {
+        "path": "assets/lfm3-ane-runner-r5-macos-arm64.tar",
+        "sha256": "0279b0ae76e87992fb66dcda6ac2e4c7063e6d8f572b99717aceb2e04d536da6",
+        "note": "public reference runner asset; not used by the cleanroom matrix runner"
+      },
+      "runnerAssetUsed": false,
+      "embeddingAsset": {
+        "path": "assets/embed_tokens.bf16.bin",
+        "sha256": "5f1df3bbc564554f48a7fb542f96e745c92e2315c92279944d9e65d234bec4bc",
+        "note": "host embedding table; not used because the matrix runner feeds fixed synthetic embedding-shaped inputs directly"
+      },
+      "embeddingAssetUsed": false,
+      "inputPolicy": {
+        "kind": "fixed-synthetic-single-position",
+        "floatFill": "binary16 1.0 except masks zero",
+        "integerFill": 1,
+        "stepsInterpretation": "predictions per context using one fixed input bundle"
+      },
+      "outputPolicy": {
+        "comparedFiles": "per-context result.json plus raw logits bytes",
+        "timingInComparedOutputs": false
+      },
+      "contexts": [
+        {
+          "name": "c256",
+          "positions": 256,
+          "archive": {
+            "path": "assets/lfm3-1.7b-pruned7168-strict-lut4-c256.tar",
+            "sha256": "a9b3f866ee589bdeb02e1b25ea283dfabfcad93a01907e912caf9e3949cf366a"
+          },
+          "packageDir": "extracted/lfm3_cand1_lut4_C256",
+          "compiledDir": "compiled/c256/seg01_dev.mlmodelc",
+          "verifyFiles": [
+            {
+              "path": "compiled/c256/seg01_dev.mlmodelc/analytics/coremldata.bin",
+              "sha256": "9adc900860c69a19fd15da1ec7bcad942890a8666a3f362b98a032a058ad6871"
+            },
+            {
+              "path": "compiled/c256/seg01_dev.mlmodelc/coremldata.bin",
+              "sha256": "c1e5dc7ec253436f79e38e5936ccf98f2b5f95e253b8e99dbcb2536abb230ae9"
+            },
+            {
+              "path": "compiled/c256/seg01_dev.mlmodelc/metadata.json",
+              "sha256": "987c51565a76436dd4b471e734f16c71726ea9c3457c6c227a407b784e1fb625"
+            },
+            {
+              "path": "compiled/c256/seg01_dev.mlmodelc/model.mil",
+              "sha256": "4592561846ee40b5edfd19695739e6e021412f5c087f20c41fc8e81a07947f90"
+            },
+            {
+              "path": "compiled/c256/seg01_dev.mlmodelc/weights/weight.bin",
+              "sha256": "5351b1f460826bdffbedf6cd135deb05276d93b03f9be7d56157c0a76217a183"
+            }
+          ]
+        },
+        {
+          "name": "c512",
+          "positions": 512,
+          "archive": {
+            "path": "assets/lfm3-1.7b-pruned7168-strict-lut4-c512.tar",
+            "sha256": "e66da789940deb8933bfc90b7407377d9c18db30244e89aa8b763a920d22fbde"
+          },
+          "packageDir": "extracted/lfm3_cand1_lut4_C512",
+          "compiledDir": "compiled/c512/seg01_dev.mlmodelc",
+          "verifyFiles": [
+            {
+              "path": "compiled/c512/seg01_dev.mlmodelc/analytics/coremldata.bin",
+              "sha256": "b2f31dfb7e2d041ba2e2eb5991acb00b1fcd778780080a10919f22f5ac800ae8"
+            },
+            {
+              "path": "compiled/c512/seg01_dev.mlmodelc/coremldata.bin",
+              "sha256": "4a83e89b99dc7c95eaff0819751c926a3605a8647e99e25477ec2bd0c3651ef7"
+            },
+            {
+              "path": "compiled/c512/seg01_dev.mlmodelc/metadata.json",
+              "sha256": "6ab0448549fa2219ef5fce44e46605d8c13f8bb1e41e28d1f70fde9fb9da2b88"
+            },
+            {
+              "path": "compiled/c512/seg01_dev.mlmodelc/model.mil",
+              "sha256": "d03eb00b306982689859b8e156f857822ea69f3d14c623242885edad214dfc7c"
+            },
+            {
+              "path": "compiled/c512/seg01_dev.mlmodelc/weights/weight.bin",
+              "sha256": "5351b1f460826bdffbedf6cd135deb05276d93b03f9be7d56157c0a76217a183"
+            }
+          ]
+        },
+        {
+          "name": "c1024",
+          "positions": 1024,
+          "archive": {
+            "path": "assets/lfm3-1.7b-pruned7168-strict-lut4-c1024.tar",
+            "sha256": "91d4bcb0a2234dd4a87880d730186b047b730da31973e5ec3bf451f220ef07ed"
+          },
+          "packageDir": "extracted/lfm3_cand1_lut4_C1024",
+          "compiledDir": "compiled/c1024/seg01_dev.mlmodelc",
+          "verifyFiles": [
+            {
+              "path": "compiled/c1024/seg01_dev.mlmodelc/analytics/coremldata.bin",
+              "sha256": "6066317dc3f301a4e6f968ba1fe7ce9b321b523175a5afba5e3c879bacacc751"
+            },
+            {
+              "path": "compiled/c1024/seg01_dev.mlmodelc/coremldata.bin",
+              "sha256": "7870c7c4a2b87853139375a5a101fd9ade905af173763b4d5e0868684fc7cf58"
+            },
+            {
+              "path": "compiled/c1024/seg01_dev.mlmodelc/metadata.json",
+              "sha256": "48b3fd9d2b106802b2f0d0e976886395455673fabc4d29b2b50140a245f1eae4"
+            },
+            {
+              "path": "compiled/c1024/seg01_dev.mlmodelc/model.mil",
+              "sha256": "1e7a61fd9ac447e62433646d0c7923d1a5ea8443ed3d89f31767fae8cfe40f2e"
+            },
+            {
+              "path": "compiled/c1024/seg01_dev.mlmodelc/weights/weight.bin",
+              "sha256": "5351b1f460826bdffbedf6cd135deb05276d93b03f9be7d56157c0a76217a183"
+            }
+          ]
+        },
+        {
+          "name": "c2048",
+          "positions": 2048,
+          "archive": {
+            "path": "assets/lfm3-1.7b-pruned7168-strict-lut4-c2048.tar",
+            "sha256": "9f869ebba7961e056813e54eeb80ef7af5ed6ce39cd93f250a6488615e235c2f"
+          },
+          "packageDir": "extracted/lfm3_cand1_lut4_C2048",
+          "compiledDir": "compiled/c2048/seg01_dev.mlmodelc",
+          "verifyFiles": [
+            {
+              "path": "compiled/c2048/seg01_dev.mlmodelc/analytics/coremldata.bin",
+              "sha256": "3f4dff2c045a744cd4c30d2681be44170f40135a8a11c789c77cac3e753156c1"
+            },
+            {
+              "path": "compiled/c2048/seg01_dev.mlmodelc/coremldata.bin",
+              "sha256": "7d26550f88205c33a13be7d6f9a2be166bd39b6aa7d1663783cee0804f9af380"
+            },
+            {
+              "path": "compiled/c2048/seg01_dev.mlmodelc/metadata.json",
+              "sha256": "70a06e8aceb3fe97a3c377564b4206f33d562f1d709f58c4c053a889fe806176"
+            },
+            {
+              "path": "compiled/c2048/seg01_dev.mlmodelc/model.mil",
+              "sha256": "906bc97c6564ae8ad684b04475d80385ca8b5e0e244f68fa720f322138139b50"
+            },
+            {
+              "path": "compiled/c2048/seg01_dev.mlmodelc/weights/weight.bin",
+              "sha256": "5351b1f460826bdffbedf6cd135deb05276d93b03f9be7d56157c0a76217a183"
+            }
+          ]
+        },
+        {
+          "name": "c4096",
+          "positions": 4096,
+          "archive": {
+            "path": "assets/lfm3-1.7b-pruned7168-strict-lut4-c4096.tar",
+            "sha256": "b151274754fed55a163a3ca7151e9a2b07b6811297ab56bcf37057417b4f0505"
+          },
+          "packageDir": "extracted/lfm3_cand1_lut4_C4096",
+          "compiledDir": "compiled/c4096/seg01_dev.mlmodelc",
+          "verifyFiles": [
+            {
+              "path": "compiled/c4096/seg01_dev.mlmodelc/analytics/coremldata.bin",
+              "sha256": "e80cd687d31c75e63f2954311bc40cb52d0f0850ef4d390d51d6751b9cf3736e"
+            },
+            {
+              "path": "compiled/c4096/seg01_dev.mlmodelc/coremldata.bin",
+              "sha256": "4a96b9037aba6369e3bc791ab37ea99118ef9e34b0fafd159be0b37fee799ea6"
+            },
+            {
+              "path": "compiled/c4096/seg01_dev.mlmodelc/metadata.json",
+              "sha256": "92d246808454d676020d4d633d0af29152080dae8507f42248845526c8575676"
+            },
+            {
+              "path": "compiled/c4096/seg01_dev.mlmodelc/model.mil",
+              "sha256": "47941badb2f2f6a136fbfb9ae8c90654e6f665dec0e89b869029bcb9a056bf4f"
+            },
+            {
+              "path": "compiled/c4096/seg01_dev.mlmodelc/weights/weight.bin",
+              "sha256": "5351b1f460826bdffbedf6cd135deb05276d93b03f9be7d56157c0a76217a183"
+            }
+          ]
+        }
+      ]
+    },
+    "omittedFromInlineCopy": "Each context sourcePackageFiles array is omitted only from this inline review-bundle copy to stay within the transport byte cap; the complete frozen spec is the artifact named by path/sha256 above and is included in the package evidence."
+  },
+  "release": {
+    "root": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0",
+    "repository": "naytewilson/lfm3-1.7b-ane",
+    "tag": "v0.2.0",
+    "sha256sumsPath": "assets/SHA256SUMS",
+    "sha256sumsSha256": "c72825c8336718538adc0f7017b2414d6c7eea5edb46938b38e6b8e05ab13e1a"
+  },
+  "contexts": [
+    {
+      "context": "c256",
+      "positions": 256,
+      "releaseArchivePath": "assets/lfm3-1.7b-pruned7168-strict-lut4-c256.tar",
+      "compiledModel": {
+        "relativeDir": "compiled/c256/seg01_dev.mlmodelc",
+        "absolutePath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c256/seg01_dev.mlmodelc",
+        "bindingReference": "frozenMatrixInputSpec.spec.contexts[] entry for this context contains the release archive hash, extracted source-package file hashes, and recursive compiled-.mlmodelc verifyFiles hashes; the counted matrix runner verifies the spec byte hash embedded in argvMode and every compiled-model byte it reads before execution."
+      },
+      "capture": {
+        "path": "/Users/nayte/.local/share/anvil/v060/prefreeze/computeplan-c256.txt",
+        "sha256": "7455e367255865dbfeb1f844eef7dbccce5c3e3608f1505e3689c3422f8f8bc8",
+        "filesystemMtime": "2026-12-11T02:25:21.068Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c256/seg01_dev.mlmodelc",
+        "text": "model: seg01_dev.mlmodelc   units=.cpuAndNeuralEngine\n=== STATE MACHINERY (the question) ===\n  read_state (absent)\n  slice_update (absent)\n  write_state (absent)\n  coreml_update_state (absent)\n=== ops Opus read as 'concat-cache' ===\n  slice_by_index (absent)\n  tile (absent)\n  select (absent)\n  concat (absent)\n=== ALL op types matching state/slice/read/write/update (real prefixed names) ===\n  ios18.slice_by_index count=202   ANE=202   costW=0.000\n=== grand tally: COUNT vs COST-WEIGHT by device ===\n  ANE count=1756  (33.3%)   costW=0.116 (100.0%)\n  nil count=3511  (66.7%)   costW=0.000 (0.0%)\n"
+      },
+      "revalidation": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-revalidation-20261212/computeplan-c256.txt",
+        "sha256": "7455e367255865dbfeb1f844eef7dbccce5c3e3608f1505e3689c3422f8f8bc8",
+        "filesystemMtime": "2026-12-12T12:31:25.501Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c256/seg01_dev.mlmodelc",
+        "exitCode": 0,
+        "byteIdenticalToPrefreezeCapture": true
+      },
+      "independentAudit": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/audit-c256.json",
+        "result": {
+          "schema": "macbrains.research.independent-computeplan-audit.v1",
+          "modelPath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c256/seg01_dev.mlmodelc",
+          "computeUnits": "cpuAndNeuralEngine",
+          "totalOperations": 5267,
+          "deviceCounts": {
+            "neuralEngine": 1756,
+            "none": 3511
+          },
+          "operationTable": {
+            "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/op-table-c256.tsv",
+            "sha256": "ebd04885e8ebc46c6c98bb5a20f1938045a93674ebf895984313d35e6db68417",
+            "format": "ordinal<TAB>path<TAB>operator<TAB>preferredDevice<TAB>costWeight<LF>"
+          }
+        },
+        "agreesWithOriginalCapture": true
+      },
+      "counts": {
+        "preferredAneOperations": 1756,
+        "noPreferredDeviceOperations": 3511,
+        "totalOperations": 5267,
+        "preferredAneCostWeight": 0.116,
+        "derivation": "Parsed from the raw capture's grand tally lines: 'ANE count=' is the count of MLComputePlan operations whose preferred device is neuralEngine; 'nil count=' is the count with no preferred device returned by Core ML."
+      }
+    },
+    {
+      "context": "c512",
+      "positions": 512,
+      "releaseArchivePath": "assets/lfm3-1.7b-pruned7168-strict-lut4-c512.tar",
+      "compiledModel": {
+        "relativeDir": "compiled/c512/seg01_dev.mlmodelc",
+        "absolutePath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c512/seg01_dev.mlmodelc",
+        "bindingReference": "frozenMatrixInputSpec.spec.contexts[] entry for this context contains the release archive hash, extracted source-package file hashes, and recursive compiled-.mlmodelc verifyFiles hashes; the counted matrix runner verifies the spec byte hash embedded in argvMode and every compiled-model byte it reads before execution."
+      },
+      "capture": {
+        "path": "/Users/nayte/.local/share/anvil/v060/prefreeze/computeplan-c512.txt",
+        "sha256": "3c6bea0096530019d06d4a8bb23cc4addd4402bb33eb54618bcc545b564bf9be",
+        "filesystemMtime": "2026-12-11T02:26:33.643Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c512/seg01_dev.mlmodelc",
+        "text": "model: seg01_dev.mlmodelc   units=.cpuAndNeuralEngine\n=== STATE MACHINERY (the question) ===\n  read_state (absent)\n  slice_update (absent)\n  write_state (absent)\n  coreml_update_state (absent)\n=== ops Opus read as 'concat-cache' ===\n  slice_by_index (absent)\n  tile (absent)\n  select (absent)\n  concat (absent)\n=== ALL op types matching state/slice/read/write/update (real prefixed names) ===\n  ios18.slice_by_index count=202   ANE=202   costW=0.000\n=== grand tally: COUNT vs COST-WEIGHT by device ===\n  ANE count=1756  (33.3%)   costW=0.123 (100.0%)\n  nil count=3511  (66.7%)   costW=0.000 (0.0%)\n"
+      },
+      "revalidation": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-revalidation-20261212/computeplan-c512.txt",
+        "sha256": "3c6bea0096530019d06d4a8bb23cc4addd4402bb33eb54618bcc545b564bf9be",
+        "filesystemMtime": "2026-12-12T12:32:25.411Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c512/seg01_dev.mlmodelc",
+        "exitCode": 0,
+        "byteIdenticalToPrefreezeCapture": true
+      },
+      "independentAudit": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/audit-c512.json",
+        "result": {
+          "schema": "macbrains.research.independent-computeplan-audit.v1",
+          "modelPath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c512/seg01_dev.mlmodelc",
+          "computeUnits": "cpuAndNeuralEngine",
+          "totalOperations": 5267,
+          "deviceCounts": {
+            "neuralEngine": 1756,
+            "none": 3511
+          },
+          "operationTable": {
+            "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/op-table-c512.tsv",
+            "sha256": "19f0e8ecc1bbf4da91799a22603395e6055cf7ab35848353df0b78a7b7e98c20",
+            "format": "ordinal<TAB>path<TAB>operator<TAB>preferredDevice<TAB>costWeight<LF>"
+          }
+        },
+        "agreesWithOriginalCapture": true
+      },
+      "counts": {
+        "preferredAneOperations": 1756,
+        "noPreferredDeviceOperations": 3511,
+        "totalOperations": 5267,
+        "preferredAneCostWeight": 0.123,
+        "derivation": "Parsed from the raw capture's grand tally lines: 'ANE count=' is the count of MLComputePlan operations whose preferred device is neuralEngine; 'nil count=' is the count with no preferred device returned by Core ML."
+      }
+    },
+    {
+      "context": "c1024",
+      "positions": 1024,
+      "releaseArchivePath": "assets/lfm3-1.7b-pruned7168-strict-lut4-c1024.tar",
+      "compiledModel": {
+        "relativeDir": "compiled/c1024/seg01_dev.mlmodelc",
+        "absolutePath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c1024/seg01_dev.mlmodelc",
+        "bindingReference": "frozenMatrixInputSpec.spec.contexts[] entry for this context contains the release archive hash, extracted source-package file hashes, and recursive compiled-.mlmodelc verifyFiles hashes; the counted matrix runner verifies the spec byte hash embedded in argvMode and every compiled-model byte it reads before execution."
+      },
+      "capture": {
+        "path": "/Users/nayte/.local/share/anvil/v060/prefreeze/computeplan-c1024.txt",
+        "sha256": "78586a4b8e60da90f8728b6b40c40800e04e41543ae395979019868943b8f846",
+        "filesystemMtime": "2026-12-11T02:27:32.493Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c1024/seg01_dev.mlmodelc",
+        "text": "model: seg01_dev.mlmodelc   units=.cpuAndNeuralEngine\n=== STATE MACHINERY (the question) ===\n  read_state (absent)\n  slice_update (absent)\n  write_state (absent)\n  coreml_update_state (absent)\n=== ops Opus read as 'concat-cache' ===\n  slice_by_index (absent)\n  tile (absent)\n  select (absent)\n  concat (absent)\n=== ALL op types matching state/slice/read/write/update (real prefixed names) ===\n  ios18.slice_by_index count=202   ANE=202   costW=0.000\n=== grand tally: COUNT vs COST-WEIGHT by device ===\n  ANE count=1756  (33.3%)   costW=0.135 (100.0%)\n  nil count=3511  (66.7%)   costW=0.000 (0.0%)\n"
+      },
+      "revalidation": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-revalidation-20261212/computeplan-c1024.txt",
+        "sha256": "78586a4b8e60da90f8728b6b40c40800e04e41543ae395979019868943b8f846",
+        "filesystemMtime": "2026-12-12T12:32:58.748Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c1024/seg01_dev.mlmodelc",
+        "exitCode": 0,
+        "byteIdenticalToPrefreezeCapture": true
+      },
+      "independentAudit": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/audit-c1024.json",
+        "result": {
+          "schema": "macbrains.research.independent-computeplan-audit.v1",
+          "modelPath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c1024/seg01_dev.mlmodelc",
+          "computeUnits": "cpuAndNeuralEngine",
+          "totalOperations": 5267,
+          "deviceCounts": {
+            "neuralEngine": 1756,
+            "none": 3511
+          },
+          "operationTable": {
+            "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/op-table-c1024.tsv",
+            "sha256": "b706104109973d7358c1e60274f701981fe10396ee5822a663726cfb1ba3177f",
+            "format": "ordinal<TAB>path<TAB>operator<TAB>preferredDevice<TAB>costWeight<LF>"
+          }
+        },
+        "agreesWithOriginalCapture": true
+      },
+      "counts": {
+        "preferredAneOperations": 1756,
+        "noPreferredDeviceOperations": 3511,
+        "totalOperations": 5267,
+        "preferredAneCostWeight": 0.135,
+        "derivation": "Parsed from the raw capture's grand tally lines: 'ANE count=' is the count of MLComputePlan operations whose preferred device is neuralEngine; 'nil count=' is the count with no preferred device returned by Core ML."
+      }
+    },
+    {
+      "context": "c2048",
+      "positions": 2048,
+      "releaseArchivePath": "assets/lfm3-1.7b-pruned7168-strict-lut4-c2048.tar",
+      "compiledModel": {
+        "relativeDir": "compiled/c2048/seg01_dev.mlmodelc",
+        "absolutePath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c2048/seg01_dev.mlmodelc",
+        "bindingReference": "frozenMatrixInputSpec.spec.contexts[] entry for this context contains the release archive hash, extracted source-package file hashes, and recursive compiled-.mlmodelc verifyFiles hashes; the counted matrix runner verifies the spec byte hash embedded in argvMode and every compiled-model byte it reads before execution."
+      },
+      "capture": {
+        "path": "/Users/nayte/.local/share/anvil/v060/prefreeze/computeplan-c2048.txt",
+        "sha256": "d0be313661caaf49ede3a9f612df3ac84f784058d2c1e95ce98016b04283c2fe",
+        "filesystemMtime": "2026-12-11T02:28:32.678Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c2048/seg01_dev.mlmodelc",
+        "text": "model: seg01_dev.mlmodelc   units=.cpuAndNeuralEngine\n=== STATE MACHINERY (the question) ===\n  read_state (absent)\n  slice_update (absent)\n  write_state (absent)\n  coreml_update_state (absent)\n=== ops Opus read as 'concat-cache' ===\n  slice_by_index (absent)\n  tile (absent)\n  select (absent)\n  concat (absent)\n=== ALL op types matching state/slice/read/write/update (real prefixed names) ===\n  ios18.slice_by_index count=202   ANE=202   costW=0.000\n=== grand tally: COUNT vs COST-WEIGHT by device ===\n  ANE count=1756  (33.3%)   costW=0.159 (100.0%)\n  nil count=3511  (66.7%)   costW=0.000 (0.0%)\n"
+      },
+      "revalidation": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-revalidation-20261212/computeplan-c2048.txt",
+        "sha256": "d0be313661caaf49ede3a9f612df3ac84f784058d2c1e95ce98016b04283c2fe",
+        "filesystemMtime": "2026-12-12T12:33:36.536Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c2048/seg01_dev.mlmodelc",
+        "exitCode": 0,
+        "byteIdenticalToPrefreezeCapture": true
+      },
+      "independentAudit": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/audit-c2048.json",
+        "result": {
+          "schema": "macbrains.research.independent-computeplan-audit.v1",
+          "modelPath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c2048/seg01_dev.mlmodelc",
+          "computeUnits": "cpuAndNeuralEngine",
+          "totalOperations": 5267,
+          "deviceCounts": {
+            "neuralEngine": 1756,
+            "none": 3511
+          },
+          "operationTable": {
+            "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/op-table-c2048.tsv",
+            "sha256": "4a52b537d1dca90383704bebbe9ec28e26bfbabce2d5b92e55ac1b78f7fc8ff0",
+            "format": "ordinal<TAB>path<TAB>operator<TAB>preferredDevice<TAB>costWeight<LF>"
+          }
+        },
+        "agreesWithOriginalCapture": true
+      },
+      "counts": {
+        "preferredAneOperations": 1756,
+        "noPreferredDeviceOperations": 3511,
+        "totalOperations": 5267,
+        "preferredAneCostWeight": 0.159,
+        "derivation": "Parsed from the raw capture's grand tally lines: 'ANE count=' is the count of MLComputePlan operations whose preferred device is neuralEngine; 'nil count=' is the count with no preferred device returned by Core ML."
+      }
+    },
+    {
+      "context": "c4096",
+      "positions": 4096,
+      "releaseArchivePath": "assets/lfm3-1.7b-pruned7168-strict-lut4-c4096.tar",
+      "compiledModel": {
+        "relativeDir": "compiled/c4096/seg01_dev.mlmodelc",
+        "absolutePath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c4096/seg01_dev.mlmodelc",
+        "bindingReference": "frozenMatrixInputSpec.spec.contexts[] entry for this context contains the release archive hash, extracted source-package file hashes, and recursive compiled-.mlmodelc verifyFiles hashes; the counted matrix runner verifies the spec byte hash embedded in argvMode and every compiled-model byte it reads before execution."
+      },
+      "capture": {
+        "path": "/Users/nayte/.local/share/anvil/v060/prefreeze/computeplan-c4096.txt",
+        "sha256": "3b1df4b25dde7fdee7c78906612c52efd6cce44397be074b5b1a22d1edacc4b6",
+        "filesystemMtime": "2026-12-11T02:29:37.690Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c4096/seg01_dev.mlmodelc",
+        "text": "model: seg01_dev.mlmodelc   units=.cpuAndNeuralEngine\n=== STATE MACHINERY (the question) ===\n  read_state (absent)\n  slice_update (absent)\n  write_state (absent)\n  coreml_update_state (absent)\n=== ops Opus read as 'concat-cache' ===\n  slice_by_index (absent)\n  tile (absent)\n  select (absent)\n  concat (absent)\n=== ALL op types matching state/slice/read/write/update (real prefixed names) ===\n  ios18.slice_by_index count=202   ANE=202   costW=0.000\n=== grand tally: COUNT vs COST-WEIGHT by device ===\n  ANE count=1756  (33.3%)   costW=0.204 (100.0%)\n  nil count=3511  (66.7%)   costW=0.000 (0.0%)\n"
+      },
+      "revalidation": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-revalidation-20261212/computeplan-c4096.txt",
+        "sha256": "3b1df4b25dde7fdee7c78906612c52efd6cce44397be074b5b1a22d1edacc4b6",
+        "filesystemMtime": "2026-12-12T12:34:14.152Z",
+        "invocation": "/Users/nayte/.local/share/anvil/v060/prefreeze/state_placement /Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c4096/seg01_dev.mlmodelc",
+        "exitCode": 0,
+        "byteIdenticalToPrefreezeCapture": true
+      },
+      "independentAudit": {
+        "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/audit-c4096.json",
+        "result": {
+          "schema": "macbrains.research.independent-computeplan-audit.v1",
+          "modelPath": "/Volumes/ANVIL-SSD/ane-hot/models/published/lfm3-1.7b-ane/v0.2.0/compiled/c4096/seg01_dev.mlmodelc",
+          "computeUnits": "cpuAndNeuralEngine",
+          "totalOperations": 5267,
+          "deviceCounts": {
+            "neuralEngine": 1756,
+            "none": 3511
+          },
+          "operationTable": {
+            "path": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/op-table-c4096.tsv",
+            "sha256": "77165eb6dc44a4229ed62b47c973ca1ff12b847cf0c2126ae3833e19e6641696",
+            "format": "ordinal<TAB>path<TAB>operator<TAB>preferredDevice<TAB>costWeight<LF>"
+          }
+        },
+        "agreesWithOriginalCapture": true
+      },
+      "counts": {
+        "preferredAneOperations": 1756,
+        "noPreferredDeviceOperations": 3511,
+        "totalOperations": 5267,
+        "preferredAneCostWeight": 0.204,
+        "derivation": "Parsed from the raw capture's grand tally lines: 'ANE count=' is the count of MLComputePlan operations whose preferred device is neuralEngine; 'nil count=' is the count with no preferred device returned by Core ML."
+      }
+    }
+  ],
+  "revalidation": {
+    "runDirectory": "/Users/nayte/.local/share/anvil/v060/computeplan-revalidation-20261212",
+    "startedAt": "2026-12-12T12:30:50Z",
+    "finishedAt": "2026-12-12T12:34:14Z",
+    "allOutputsByteIdenticalToPrefreezeCaptures": true,
+    "method": "The exact prefreeze state_placement binary was invoked again against the same five compiled .mlmodelc directories on 2026-12-12; every stdout file hashes byte-identically to its prefreeze capture."
+  },
+  "independentAudit": {
+    "sourcePath": "/Users/nayte/.local/share/anvil/v060/independent-computeplan-audit.swift",
+    "sourceSha256": "54220ec882177678d13abc4df86ee57a5ce92dcef275405fa4c4d8576bdcd597",
+    "binaryPath": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2/independent-computeplan-audit",
+    "binarySha256": "cacd511f32ea79409796beffc700b7bc59ef4471d05e9bd5e32e47fa75038f87",
+    "runDirectory": "/Users/nayte/.local/share/anvil/v060/computeplan-independent-audit-20261212-r2",
+    "implementationNote": "A separately written Swift audit enumerates every MLComputePlan operation recursively, records preferredDevice and costWeight in per-context operation tables, and independently derives the same 1756 neuralEngine / 3511 no-preferred-device counts. It does not parse state_placement output.",
+    "operationTypeDeviceCounts": {
+      "const|none": 3368,
+      "ios16.reduce_sum|neuralEngine": 13,
+      "ios18.add|neuralEngine": 138,
+      "ios18.concat|neuralEngine": 154,
+      "ios18.constexpr_lut_to_dense|none": 143,
+      "ios18.conv|neuralEngine": 154,
+      "ios18.layer_norm|neuralEngine": 119,
+      "ios18.matmul|neuralEngine": 44,
+      "ios18.mul|neuralEngine": 563,
+      "ios18.reshape|neuralEngine": 268,
+      "ios18.slice_by_index|neuralEngine": 202,
+      "ios18.softmax|neuralEngine": 11,
+      "ios18.tanh|neuralEngine": 35,
+      "ios18.transpose|neuralEngine": 55
+    },
+    "operationTypeHistogramNote": "This histogram is identical in all five independent audit outputs; it is shown once to keep the review bundle inside the transport byte cap. Full per-context operation tables are retained as supplementary package evidence and content-addressed by each operationTable.sha256.",
+    "allContextsAgreeWithOriginalCaptures": true
+  },
+  "disclosures": [
+    "Cleanroom feature-branch divergence: the v0.6.0 feature-branch archive d1a505600f9426359b77af80bb499d7ce5a7a613 failed the reviewer cleanroom probe tier (0/9 probes passing, including input-gate controls), while the separate main archive 45be55c3b5b41f585fed11bcf300c726ecc838fd passed the same tier (7/9 passing, 2 legitimately superseded, 0 failed). Diagnosis: the counted runs used the pinned cleanroom-ed4822b0 line because it is the first committed line that emits executionLog.deviceWide, but that line predates the input-gate hardening present on main. The v0.6.0 profile inputs were present and frozen, the matrix runner verifies its input spec/model bytes, and independent recompute is EXACT; nevertheless the missing input-gate controls are a real tooling limitation and are disclosed rather than hidden.",
+    "Run-001 wall time (5567 s) is much larger than runs 2-5 (266-623 s). Wall-clock timing is diagnostic metadata outside the byte-compared outputs and is not a performance claim; the cause of the outlier is UNKNOWN."
+  ],
+  "limitations": [
+    "ANE execution is INFERRED from Core ML MLComputePlan preferred-device placement; the compute plan is not a physical execution trace.",
+    "The counts are operation counts, not proof that every operation executed on the ANE, and nil means Core ML reported no preferred device for those operations.",
+    "Compiler-placement evidence is separate from the five byte-identical matrix runs; it does not alter the same-chip, first-position synthetic-input scope."
+  ]
+}

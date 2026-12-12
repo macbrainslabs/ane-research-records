@@ -16,6 +16,12 @@ Correspondence: <research@macbrainslabs.org>
 
 Researcher attribution: **[Nayte Wilson](https://orcid.org/0009-0003-4026-8212)**, ORCID iD `0009-0003-4026-8212`. The ORCID identifier connects the researcher to the existing DOI without changing the original v0.1.0 archive.
 
+## v0.6.0 · LFM3-1.7B repeatability
+
+Five fresh processes on a single Apple A18 Pro each ran the first forward pass with fixed synthetic tensors at each of five compiled widths (256, 512, 1024, 2048 and 4096). All 50 files matched the frozen baseline byte for byte. Each Core ML plan reports 1,756 operations with a Neural Engine preference and 3,511 without a preferred device. Placement is compiler metadata. Physical execution is inferred. This study covers one device and makes no performance, quality, power or novelty claim.
+
+[Study and limitations](records/ane-record-7663c2bc987a7054b0510871/preview.md) · [Full record](records/ane-record-7663c2bc987a7054b0510871/package/LFM3_v060_Research_Record.md) · [Review attestation](records/ane-record-7663c2bc987a7054b0510871/attestation.json)
+
 ## Contents
 
 | Data file | Scope | Key boundaries |
@@ -70,7 +76,7 @@ See [Public evidence audit and limitations](docs/PUBLIC_EVIDENCE_AUDIT.md) for p
 
 ## How to cite
 
-Cite the version you used. The current version is **v0.6.0** (publication pending — its version DOI will be recorded here and in CITATION.cff once Zenodo registers it); every version DOI is listed in [CITATION.cff](CITATION.cff) and [records/index.json](records/index.json).
+Cite the version you used. See [CITATION.cff](CITATION.cff) and the [records index](records/index.json) for registered version DOIs.
 
 The **Zenodo DOI for v0.1.0** is [10.5281/zenodo.23798037](https://doi.org/10.5281/zenodo.23798037); the [all-versions DOI](https://doi.org/10.5281/zenodo.23798036) resolves to the release family. The version-specific [GitHub release](https://github.com/macbrainslabs/ane-research-records/releases/tag/v0.1.0) is pinned to commit `257e54868c26bbb407199fe042f55c82b14b9cc5`. Zenodo and DataCite independently confirmed the record on 2026-10-30. The immutable tag/archive retain the pre-assignment metadata; this default branch records the subsequently verified DOI. In v0.1.0, only public curated summaries, not private experimental evidence, were archived.
 

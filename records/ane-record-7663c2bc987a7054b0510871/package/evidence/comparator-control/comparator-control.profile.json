@@ -1,0 +1,37 @@
+{
+  "id": "lfm3-v060-comparator-control-20261212",
+  "criterion": "Comparator sensitivity control only: a synthetic source-rebuilt copy runner reproduces the ten compared output files copied from counted run-001 with exactly one byte perturbed in c256/logits.f32le; the production cleanroom byte-comparison path must flag exactly that file as different against the frozen v0.6.0 baseline. This is not a model execution, not a replication measurement, and not a counted run of the v0.6.0 publication profile.",
+  "mode": "replication-set",
+  "source": {
+    "rebuild": true,
+    "repo": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-repo",
+    "commit": "78b91ea5e047558b8ab34a8770a3188d4c452bf4",
+    "probeFiles": ["comparator_copy_runner.swift"],
+    "mainFile": "comparator_copy_runner.swift",
+    "swiftcArgs": ["-O"],
+    "baselineRunnerSha": ""
+  },
+  "run": {
+    "argvMode": "comparator-control-copy-v1",
+    "fixture": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/perturbed-dump",
+    "tsv": "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/matrix-input.v0.2.0.json",
+    "tokens": "1",
+    "computeUnits": "cpuAndNeuralEngine"
+  },
+  "baseline": {
+    "indexJson": "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/baseline-index.json",
+    "indexSha256": "b0086555cbbf1369d06d8a1d35f36e6f3954c999caf161c614c8006d72c7c351",
+    "indexJsonSha256": "b0086555cbbf1369d06d8a1d35f36e6f3954c999caf161c614c8006d72c7c351",
+    "note": "The same frozen baseline index used by the counted v0.6.0 matrix replication profile; the control verifies comparator sensitivity to a one-byte perturbation."
+  },
+  "isolation": {"sandboxExec": false},
+  "deviceScope": {"chip": "Apple A18 Pro", "hwModel": "Mac17,5", "osVersion": "27.3", "osBuild": "26C60", "coreMLBundleVersion": "3610.2.3"},
+  "expected": {
+    "byteIdenticalToBaseline": false,
+    "hypothesis": "Exactly one of the ten compared files differs from the frozen baseline because exactly one byte was perturbed after copying; both the cleanroom comparator and the independent recompute must report NOT_BYTE_IDENTICAL with differingFileCount 1.",
+    "limits": "This control exercises only byte-comparison sensitivity. The synthetic runner performs no model execution and makes no ANE, numerical, performance, or scientific replication claim."
+  },
+  "permittedModifications": [
+    "The synthetic copy runner copies the fixed prepared perturbed dump into the cleanroom dump directory; no model, fixture, input spec, baseline index, or comparator implementation is modified."
+  ]
+}

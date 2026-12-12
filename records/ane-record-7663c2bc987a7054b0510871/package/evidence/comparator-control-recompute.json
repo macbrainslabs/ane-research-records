@@ -1,0 +1,104 @@
+{
+  "schema": "macbrains.research.comparator-control-recompute.v1",
+  "generatedAt": "2026-12-12T12:54:51.039Z",
+  "purpose": "Independent recompute of the comparator-control receipt and perturbed run directory using the pinned independent-recompute binary.",
+  "controlReceiptRawFileSha256": "1c6950a2cedc6de7e0d7d8c62b218ca5d48a911336f017683c9d03c7854d6ef9",
+  "independentRecompute": {
+    "outputPathOnNeo": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/independent-recompute-control.json",
+    "rawFileSha256": "7c8410ec5c26629a95ad258b033bb8000033e0cdca97a892201aa3ec03ba3c29",
+    "processExitCode": 0,
+    "output": {
+      "baselineIndexSha256": "b0086555cbbf1369d06d8a1d35f36e6f3954c999caf161c614c8006d72c7c351",
+      "cleanroomReceiptSelfHash": "f73db397b0c7f6960b100c01956c5f606a8e56ad795282c3cb46d9d028adfdf5",
+      "host": {
+        "hwModel": "Mac17,5",
+        "osBuild": "26C60"
+      },
+      "inputs": {
+        "baselineIndex": {
+          "path": "/Users/nayte/.local/share/anvil/v060/ane-re/spi/lfm3_v060/baseline-index.json"
+        },
+        "freezeManifest": {
+          "path": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-set/freeze-manifest.json",
+          "sha256": "c0b6550b1a11b1cd1427c676dad7119c67f74e1f8948f2542995d74ce46fd5f3"
+        },
+        "profile": {
+          "commit": "07b84036d990b793ef1352312f7846688ce8fc1e",
+          "fileSha256": "b7627563049c9709308aee264a8acc2adedee65e0e1c7e353442247c711f8984",
+          "path": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-repo/comparator-control.profile.json",
+          "relPath": "comparator-control.profile.json",
+          "repoRoot": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-repo"
+        },
+        "receipt": {
+          "path": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-set/cleanroom-receipt.json",
+          "sha256": "1c6950a2cedc6de7e0d7d8c62b218ca5d48a911336f017683c9d03c7854d6ef9"
+        },
+        "setDir": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-set"
+      },
+      "matchesPublished": {
+        "baselineIndexSha256": "EXACT",
+        "countedRuns": "EXACT",
+        "identicalFileCount": "EXACT",
+        "profileHash": "EXACT",
+        "receiptSelfHash": "EXACT",
+        "totalRuns": "EXACT",
+        "verdict": "EXACT"
+      },
+      "method": "Second, independently written implementation (Swift, from the data formats only): re-hashes every counted run's output files against the frozen baseline index, recomputes run accounting, profile hash and receipt self-hash.",
+      "osBuild": "26C60",
+      "profileHash": "47acdfef9d60bbfb9b8483242019cb04d02070e1d9237d03c6d9887e9458c6b3",
+      "reasons": [],
+      "receiptSha256Check": {
+        "definition": "sha256 of canonical JSON of the receipt without receiptSelfHash and receiptSha256",
+        "match": "EXACT",
+        "published": "af49740ef7243df651345e110408b2c47b4bc53b968648467e7d2e2979062ab5",
+        "recomputed": "af49740ef7243df651345e110408b2c47b4bc53b968648467e7d2e2979062ab5"
+      },
+      "recomputed": {
+        "countedRuns": 1,
+        "differingFileCount": 1,
+        "extraFileCount": 0,
+        "identicalFileCount": 9,
+        "missingFileCount": 0,
+        "totalRuns": 1,
+        "verdict": "NOT_BYTE_IDENTICAL"
+      },
+      "runs": [
+        {
+          "byteIdentical": false,
+          "differing": 1,
+          "extra": 0,
+          "files": 10,
+          "identical": 9,
+          "index": 1,
+          "missing": 0,
+          "runDir": "/Users/nayte/.local/share/anvil/v060/comparator-control-20261212T123708Z/control-set/run-001"
+        }
+      ],
+      "schema": "macbrains.research.independent-recompute.v2",
+      "scope": {
+        "doesNotCover": "metric values; model execution; ANE execution (INFERRED)",
+        "label": "implementation-independent recomputation on the run host; NOT cross-device replication"
+      },
+      "status": "EXACT"
+    }
+  },
+  "result": {
+    "independentComparatorFlagged": true,
+    "status": "EXACT",
+    "recomputedVerdict": "NOT_BYTE_IDENTICAL",
+    "identicalFileCount": 9,
+    "differingFileCount": 1,
+    "missingFileCount": 0,
+    "extraFileCount": 0,
+    "matchesPublished": {
+      "baselineIndexSha256": "EXACT",
+      "countedRuns": "EXACT",
+      "identicalFileCount": "EXACT",
+      "profileHash": "EXACT",
+      "receiptSelfHash": "EXACT",
+      "totalRuns": "EXACT",
+      "verdict": "EXACT"
+    }
+  }
+}

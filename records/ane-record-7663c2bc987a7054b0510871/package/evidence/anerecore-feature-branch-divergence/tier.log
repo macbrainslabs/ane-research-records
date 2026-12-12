@@ -1,0 +1,220 @@
+TIER src=/Users/nayte/.local/share/anvil/v060/verify/archive probes=/Users/nayte/.local/share/anvil/v060/verify/probes/anerecore started=2026-12-12T12:39:47Z
+FAIL pr262-A-01-functionwide-multifn-scoping rc=1: FAIL pr262-A-01: (a) f2.returns = ["h", "g"], want [h_r, g] sha256=9d9b6fd132a59c9c345ea33f19d5c8a3be5fa63e0c66f115492d5e5f12010582
+FAIL pr262-A-02-functionwide-return-word-boundary rc=1: FAIL pr262-A-02: returns = ["out_1", "out", "xout"], want [out_1, o2, xout] sha256=7405b47b50a0e478aaf52704918350bd7beb2c4818f474084baf45702b539b09
+FAIL pr262-A-03-no-dangling-return-any-path rc=1: FAIL pr262-A-03: c6 addReturn+functionWide (counterexample): returns ["out", "intermediate"] lack i2 sha256=61d3b9c2ce0efe23be9c15e67438244f8abbf53ac5ed59fadde4a80697487f93
+PASS pr262-A-04-validator-no-false-reject: PASS pr262-A-04: validator accepted all 5 valid shapes + fixture (zero-edit and tap) sha256=3cd8c5344deae6237eb148f5e0b27f3bc26570836d730dd988a04d18af84a5dd
+FAIL pr262-A-05-qwen-counterexample-vs-fugu rc=1: FAIL pr262-A-05: bytes differ from Fugu artifact: got 2061493 B, want 2061502 B sha256=b05f147057be1f36a1242c1251e3def049633f94e58fc6b4d3de3214b5984c26
+FAIL pr262-A-06-scopes-after-addreturn rc=1: FAIL pr262-A-06: .functionWide: returns ["out", "intermediate"] want ["out", "i_fw"] sha256=4c8bda7c95e3040a61d461f253d594448a3ba0f36926cbeb21837a69e2ac81fa
+FAIL pr262-B-01-return-prefix-boundary rc=1: FAIL pr262-B-01-return-prefix-boundary: returns ["v_1", "v", "vv", "v1", "a_v", "input0"] sha256=9f8248fd727388d1516b5a0eeaae711400baf54171a9c68dd5e4e7ea968ed266
+FAIL pr262-B-02-duplicate-return rc=1: FAIL pr262-B-02-duplicate-return: returns ["out", "out"] sha256=41e2ff3ebd6995dc48d6def2d88b3103862e383483888d974ee672ad9b089f26
+FAIL pr262-B-03-order-addreturn-functionwide rc=1: FAIL pr262-B-03-order-addreturn-functionwide: (i) returns ["out", "i"] sha256=18875fc4df932e3e2560d1f58ee0d3233f646106ad2f7ea1a5214d5cbbbb60e1
+FAIL pr262-B-04-deleteop-returned-var rc=1: FAIL pr262-B-04-deleteop-returned-var: committed; returns ["out"], dangling ["main:out"] sha256=9ed362f0a00ad2555033f493542a0d96cea668d27fa09e217bc611f85cd15b31
+FAIL pr262-B-05-rename-after-addreturn-no-dangling rc=1: FAIL pr262-B-05-rename-after-addreturn-no-dangling: committed dangling ["main:i"]; returns ["out", "i"] sha256=a43efe17d6c0447c7c64cdbf0426cd960352fe1c24d4e2d58d177280083fe5b4
+FAIL pr262-B-06-multifn-scoping rc=1: FAIL pr262-B-06-multifn-scoping: fb returns ["v"] sha256=ee775874ee3552cb74baa2d4e6873162510688996a5254c86fb6120c5c2b0756
+FAIL pr262-B-07-insert-splice-then-functionwide rc=1: FAIL pr262-B-07-insert-splice-then-functionwide: (i) returns ["out", "k"] sha256=3453772d6addb048d45c6336b53330941a2c315458ccb068b514e73a8236f645
+PASS pr262-B-08-no-false-reject-fixtures: PASS pr262-B-08-no-false-reject-fixtures sha256=008a29e950732c8e460de60c923d8e2880abea526102536fd7e35cd0cebe46bb
+FAIL pr262-B-09-qwen-counterexample-bytes rc=1: FAIL pr262-B-09-qwen-counterexample-bytes: bytes 2061493 sha256=bad96e3cc2aef4165c221259574b54c69b91e5a8e46329dac127903b9ac2af40
+FAIL pr262-B-10-pairwise-edit-invariant rc=1:     splice(ret) ; fw(c->c2): old name c still returned sha256=6333b20ed2d5bd436ef4ec1bd3daba82ecc477be29c6faa706007565ddad3969
+FAIL pr263-A-01-optype-token-not-renamed rc=1: FAIL pr263-A-01: (c) .functionWide: op `floor_1` committed with opType `fl` (was `floor`) sha256=fc35c7f4fd209edaeccacd3a29a1906f217a9e87fe6fa62d7865347938b03928
+FAIL pr263-A-02-multiline-op-key-not-renamed rc=1: FAIL pr263-A-02: renameVar: out inputs ["yr": ["yr"], "x": ["input0"]], want [x: [input0], y: [yr]] sha256=b841f65cbd6e8889bfbc8f165a57ee593928d9d331e4150ab73470d97e6bd1d0
+FAIL pr263-A-03-rename-then-removereturn-not-dropped rc=1: FAIL pr263-A-03: renameVar twice: commit succeeded (returns ["out", "mid", "mid2"], ops ["mid", "out"]); the second rename was dropped sha256=1721eb80d429f0763153d525bbb0eb8529485bb4f88ffcd44156c784a39132a4
+FAIL pr263-A-04-renamevar-return-tuple-controls rc=1: FAIL pr263-A-04: (f) removeReturn+renameVar: returns ["out", "mid"] want ["out"] sha256=5f0918fe06153bbc55031fab457fad26fd1abbc5083fe6b15b9bb387ed906000
+FAIL pr263-A-05-corpus-rename-isomorphic rc=1: FAIL pr263-A-05: m094.mil main renameVar y: op y: arg keys ["transpose_x", "transpose_y", "x", "y"] -> ["transpose_x", "transpose_y", "x", "y_r263"] sha256=3bf95111d51fd394f850bf19823f8abe1633e440ff2fd7a4f44371b211eee3b3
+FAIL pr263-A-06-corpus-optype-rename rc=1: FAIL pr263-A-06: ... 12 more sha256=bca0f9226467d4dacd6e8bb062e325d8bbfa035aa44730f1b802d9557fd4a024
+FAIL pr263-A-r2-07-scanner-and-stale-name-attacks rc=1: pr263-A-r2-07: 14 fail sha256=cc59279a0c3721a09d6045a1b27755011c3859a2c953e823ab3210e0b7038cb7
+FAIL pr263-A-r3-08-regression-batch-confirm rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr263-A-r3-08-regression-batch-confirm.build.log) sha256=e067de83ff2a32363c69dbe762b1fdf46b5965148b5c9566c76e4a9eff362f55
+FAIL pr263-B-01-multiline-op-arg-keys rc=1: FAIL pr263-B-01-multiline-op-arg-keys: 6 path(s) renamed a continuation-line key sha256=6e5a9fe1fc0d9ed142aef11e634370dfcc24e957e4b29bfab4c79440c970e7d5
+FAIL pr263-B-02-attr-and-blob-keys-all-paths rc=1: FAIL pr263-B-02-attr-and-blob-keys-all-paths: 25 sha256=131351775e8dfccf679027fb811b9f3f734be19963d81401f8de14278a2488ef
+SUPERSEDED pr263-B-03-renamevar-staged-interactions rc=1 (a later probe file declares it superseded; never counted) sha256=93cecb70d1020c1449f55505eab95507e194ae8573a5681e1222d4675f183ba3
+FAIL pr263-B-04-shadow-and-signature-no-false-reject rc=1: FAIL pr263-B-04-shadow-and-signature-no-false-reject: 4 sha256=ab26b67355d70c2aedc461f62359753e90acf7176e3db7c68730df4c29dfa28e
+INFO pr263-B-I1-silent-noop-staged-edits rc=1 (informational per reviewer B, never counted): FAIL pr263-B-I1-silent-noop-staged-edits: 3 (informational) sha256=3c84d553d0303e44cead20a8f72b688f21fcd583eeb0095e1e944ccce5a7f9e2
+SUPERSEDED pr263-B-I2-optype-token-renamed rc=1 (a later probe file declares it superseded; never counted) sha256=e0fe5b9955e3e90bb912feb896909b7c32c1b95a3d511894e0310095d52e92f3
+FAIL pr263-B-r2-03-renamevar-staged-interactions rc=1: FAIL pr263-B-r2-03-renamevar-staged-interactions: 9 sha256=ccb3ae4bbcc89329a4949551a30be9e20b97c4c0ca2a03b455a4bb4b49fae623
+FAIL pr263-B-r2-05-lexer-and-notes rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr263-B-r2-05-lexer-and-notes.build.log) sha256=c8a2bc4a6ce5ff32da7cc4b1781d4cb724617ec9fdd7054744128e0f9524f273
+INFO pr263-B-r2-I2-optype-token-renamed rc=1 (informational per reviewer B, never counted): FAIL pr263-B-r2-I2-optype-token-renamed: 48 (informational, pre-existing) sha256=b9e12b62994ac3628b49914e0ab39c6156dc1e66dd5bff9e1672dc161d97575d
+INFO pr263-B-r2-I3-splice-then-removereturn rc=0 (informational per reviewer B, never counted): PASS pr263-B-r2-I3-splice-then-removereturn sha256=39596f2ee72a15ab3a81f49d265d1e2b8fece6bdd4aa15e7c3d642d0d9963eb9
+TOOL pr263-B-r2-tool-classify-okdiff (analysis tool, not run by any runner) sha256=4280e3461dd239042cd9bfb989d4088ca62ee2651640fd3e41e72aea6537110e
+TOOL pr263-B-tool-classify (analysis tool, not run by any runner) sha256=8805df9f461d0fc1d8903b219fd1765500da2e1becd63a0e491b3988d934d467
+TOOL pr263-B-tool-corpus-diff (analysis tool, not run by any runner) sha256=cde82645a10d49e25b46276155e8771faef23530cb37997e73912030d7a8e6e7
+FAIL pr264-A-01-multioutput-graph-index rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-01-multioutput-graph-index.build.log) sha256=003a1574c06fad306777fc7133998a8cc46dc61039aacccdca076301e712989e
+FAIL pr264-A-02-multioutput-rename-scopes rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-02-multioutput-rename-scopes.build.log) sha256=ea3a250d9baf9efa3e1e8e644650433832a0292a534d04474e2beabf8b7f1ec4
+FAIL pr264-A-03-deleteop-multioutput rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-03-deleteop-multioutput.build.log) sha256=1fb077d85eb50e865bce3d3545cc174ce753dfa6e7b18898f4aa07e160f08eb5
+FAIL pr264-A-04-insertop-outputs rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-04-insertop-outputs.build.log) sha256=3d1867e48aa411067ce7bff5117caf37adb849939d1a845afc62ce9783d4686d
+FAIL pr264-A-05-opset-suffix rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-05-opset-suffix.build.log) sha256=6b84ff8899ad49bbab8848f80f9862acd95df40b81101c7eb5b779ada895a7c2
+FAIL pr264-A-06-output-types-verbatim rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-06-output-types-verbatim.build.log) sha256=5342195115e02200c5eb8a4c378ac51147ca889ada843bd4806e87036c34ccaa
+FAIL pr264-A-07-scalar-dtypes-lhs rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-07-scalar-dtypes-lhs.build.log) sha256=62b428d33996883e744701b5c9b8443b28c657a48eca4bb59e8e771ec98bce7f
+FAIL pr264-A-08-wrapped-signatures rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-08-wrapped-signatures.build.log) sha256=f87d97fe01b9b4886e168ac8923876275ee94b1434da8c3603776a4a3c25fedb
+FAIL pr264-A-09-n1-programwide-nonvar rc=1: } sha256=2314191e7b2c3ff7540753c17886c0e494525f74ef28baa4393441f9d9c925df
+FAIL pr264-A-10-corpus-real-artifacts rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-10-corpus-real-artifacts.build.log) sha256=1bb3cd97a38b4fb73a5e17f297d20a5eb5d04083c2b42a5eec693839ff9a3bc4
+FAIL pr264-A-r2-01-statement-split-columns rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-r2-01-statement-split-columns.build.log) sha256=1bf28feabd123e14cca4f87c0b3d66e234115655580a6e3a6d874e545eb6fd12
+FAIL pr264-A-r2-02-shared-line-edit-differential rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-r2-02-shared-line-edit-differential.build.log) sha256=3f840ecf94ddbc37955494c255925caab210967ccd3ca231834fd7173215a3b0
+FAIL pr264-A-r2-03-programwide-literals-scope rc=1: } sha256=742165d4e6aa364eee0ddafa0fdb2a21cfd57a8d0dd130127d40f784cd68856c
+FAIL pr264-A-r2-04-new-refusals-edges rc=1:   - INVALID accepted: lone CR inside a line: parsed; ops [["ax", "y"]] returns [["y"]] sha256=2fa1c7f1ef234f0673086390871ffb5fccf91b8dc5b474876e79d98340a017b5
+FAIL pr264-A-r2-05-real-mil-no-false-reject rc=98: build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-A-r2-05-real-mil-no-false-reject.build.log) sha256=5a07ab86f8006d2040105b19bcc3b600877ba68af9e2292685d5233a37d1274e
+PASS pr264-A-r2-06-typed-scalar-blobfile-form: PASS pr264-A-r2-06-typed-scalar-blobfile-form sha256=26023fdec72572626baa0b1dbb5c23d779fbe12b5d0a2afe754a130c95dae6cd
+FAIL pr264-B-01-multioutput-parse-graph FAIL pr264-B-01-multioutput-parse-graph build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-B/pr264-B-01-multioutput-parse-graph.build.log) sha256=2e1b22905e967d6516dd3a2465cfcf117a5a07f115f39a35ea5b33d216c08707
+FAIL pr264-B-02-multioutput-edit-paths FAIL pr264-B-02-multioutput-edit-paths FAIL pr264-B-02 (28) sha256=c4e66ca69137809c3a5af109ce9ef12cd588b8da2c90b27dd29189dc2a067693
+FAIL pr264-B-03-parser-forms-and-negatives FAIL pr264-B-03-parser-forms-and-negatives build failed (see /Users/nayte/.local/share/anvil/v060/verify/anerecore/tier/pr264-B/pr264-B-03-parser-forms-and-negatives.build.log) sha256=20b769ba80129f94f88f3efad50e4ebe8d9f22f6f121387fdb58584da25175e5
+FAIL pr264-B-04-wrapped-signature-differential FAIL pr264-B-04-wrapped-signature-differential FAIL pr264-B-04 (6) sha256=3db65950feed1e0d950b28fb952e324f1547428524732265e116af4025e3317b
+FAIL pr264-B-05-programwide-commit-check FAIL pr264-B-05-programwide-commit-check FAIL pr264-B-05 (9) sha256=5657bab7f5d6dc128598b14766b4873fde76412d6e03929da6f6dd0eb541f531
+FAIL pr264-B-06-corpus-differential (corpus checks: 3 pass, 13 fail) sha256=cea3d494ed6ff28c42f6b9e729fd262c6540c5b37438b8bada9afcb284aba97a
+FAIL pr264-B-07-parity-pins FAIL pr264-B-07-parity-pins FAIL pr264-B-07 (1) sha256=71a48831aa009de20f8542063917dfd4a82b161af556908a8abb37d31867bbec
+FAIL pr264-B-08-programwide-splice-bypass-literals FAIL pr264-B-08-programwide-splice-bypass-literals FAIL pr264-B-08 (8) sha256=3ccb1209307bb008e54715431993a00a27fa2c209f51b27166e7576989167270
+FAIL pr264-B-r2-01-corpus-line-edits FAIL corpus-line-edits-identical-to-ref differing lines=1254 of  sha256=88a583c76ed272d3a5f9552a485dbfbe4e97a16acd5fd35313ad3e858a6de854
+FAIL pr264-B-r2-02-fix-checks-and-real-forms (6 pass, 1 fail) sha256=ab4b3d30798f0c0f5d3a4ac81ebb02d53a1d51c7835769ec2718e8eb37842eb4
+    FAIL pr264-B-r2-02-fix-checks-and-real-forms:KEEP-literals MILParseError.malformedOutputDecl at line 6: cannot parse output `tensor<int8, [64, 1, 1024], [alignments = tensor<uint64, [3]>([1, 1, 1])]> w = const()[name =
+TOOL pr264-B-shim-base (linked by run-pr264-B.sh only into the corpus driver of a pre-#264 tree) sha256=849b18328dabd5899332c5581a49cad9879bd05bcbc52f7672e97bba8abfa710
+FAIL run-pr264-B-r2.sh shared-line product checks (0 pass, 1 fail)
+FAIL run-pr264-B.sh CLI/differential checks (2 pass, 4 fail)
+    FAIL cli-list-m052-both-split-outputs 
+    FAIL cli-tap-third-output-lstm_2 rc=1
+    FAIL cli-steer-second-output-gru_1 rc=1
+    FAIL differential-ok-on-both-commit-and-edits-identical files OK on both=128, files with any differing line=127, lines compared=1976
+    pr264-B INFO pr264-B-02-multioutput-edit-paths: INFO: wrapped LHS parses as parse error; renameVar(a) -> ERROR MILParseError.invalidOpLine at line 5: cannot parse op `tensor<fp16, [1, 4]> a, tensor<fp16, [1, 4]> b, tensor<fp16, [1, 4]> c = split(x = x, axis = ax, num_spl
+    pr264-B INFO pr264-B-02-multioutput-edit-paths: INFO: split named "b": renameVar(b,bb) name attr -> error
+    pr264-B INFO corpus driver rc 0 shim=yes
+    pr264-B INFO multi-output files: 
+    pr264-B INFO edits run: 1751; OK 1536; ERR 215
+    pr264-B DIFF m003.mil
+    pr264-B DIFF m006.mil
+    pr264-B DIFF m008.mil
+    pr264-B DIFF m009.mil
+    pr264-B DIFF m010.mil
+    pr264-B DIFF m011.mil
+    pr264-B DIFF m012.mil
+    pr264-B DIFF m013.mil
+    pr264-B DIFF m014.mil
+    pr264-B DIFF m015.mil
+    pr264-B DIFF m016.mil
+    pr264-B DIFF m017.mil
+    pr264-B DIFF m018.mil
+    pr264-B DIFF m019.mil
+    pr264-B DIFF m020.mil
+    pr264-B DIFF m022.mil
+    pr264-B DIFF m023.mil
+    pr264-B DIFF m024.mil
+    pr264-B DIFF m025.mil
+    pr264-B DIFF m026.mil
+    pr264-B DIFF m027.mil
+    pr264-B DIFF m028.mil
+    pr264-B DIFF m029.mil
+    pr264-B DIFF m030.mil
+    pr264-B DIFF m031.mil
+    pr264-B DIFF m032.mil
+    pr264-B DIFF m033.mil
+    pr264-B DIFF m034.mil
+    pr264-B DIFF m035.mil
+    pr264-B DIFF m036.mil
+    pr264-B DIFF m037.mil
+    pr264-B DIFF m038.mil
+    pr264-B DIFF m039.mil
+    pr264-B DIFF m040.mil
+    pr264-B DIFF m041.mil
+    pr264-B DIFF m042.mil
+    pr264-B DIFF m043.mil
+    pr264-B DIFF m044.mil
+    pr264-B DIFF m045.mil
+    pr264-B DIFF m046.mil
+    pr264-B DIFF m047.mil
+    pr264-B DIFF m048.mil
+    pr264-B DIFF m049.mil
+    pr264-B DIFF m050.mil
+    pr264-B DIFF m051.mil
+    pr264-B DIFF m053.mil
+    pr264-B DIFF m054.mil
+    pr264-B DIFF m055.mil
+    pr264-B DIFF m056.mil
+    pr264-B DIFF m057.mil
+    pr264-B DIFF m058.mil
+    pr264-B DIFF m059.mil
+    pr264-B DIFF m060.mil
+    pr264-B DIFF m061.mil
+    pr264-B DIFF m062.mil
+    pr264-B DIFF m063.mil
+    pr264-B DIFF m064.mil
+    pr264-B DIFF m065.mil
+    pr264-B DIFF m066.mil
+    pr264-B DIFF m067.mil
+    pr264-B DIFF m068.mil
+    pr264-B DIFF m069.mil
+    pr264-B DIFF m070.mil
+    pr264-B DIFF m071.mil
+    pr264-B DIFF m072.mil
+    pr264-B DIFF m073.mil
+    pr264-B DIFF m074.mil
+    pr264-B DIFF m075.mil
+    pr264-B DIFF m076.mil
+    pr264-B DIFF m077.mil
+    pr264-B DIFF m078.mil
+    pr264-B DIFF m079.mil
+    pr264-B DIFF m080.mil
+    pr264-B DIFF m081.mil
+    pr264-B DIFF m082.mil
+    pr264-B DIFF m083.mil
+    pr264-B DIFF m084.mil
+    pr264-B DIFF m085.mil
+    pr264-B DIFF m086.mil
+    pr264-B DIFF m087.mil
+    pr264-B DIFF m088.mil
+    pr264-B DIFF m089.mil
+    pr264-B DIFF m090.mil
+    pr264-B DIFF m091.mil
+    pr264-B DIFF m092.mil
+    pr264-B DIFF m093.mil
+    pr264-B DIFF m094.mil
+    pr264-B DIFF m095.mil
+    pr264-B DIFF m096.mil
+    pr264-B DIFF m098.mil
+    pr264-B DIFF m099.mil
+    pr264-B DIFF m101.mil
+    pr264-B DIFF m102.mil
+    pr264-B DIFF m103.mil
+    pr264-B DIFF m104.mil
+    pr264-B DIFF m106.mil
+    pr264-B DIFF m107.mil
+    pr264-B DIFF m108.mil
+    pr264-B DIFF m109.mil
+    pr264-B DIFF m110.mil
+    pr264-B DIFF m111.mil
+    pr264-B DIFF m112.mil
+    pr264-B DIFF m113.mil
+    pr264-B DIFF m116.mil
+    pr264-B DIFF m117.mil
+    pr264-B DIFF m118.mil
+    pr264-B DIFF m119.mil
+    pr264-B DIFF m120.mil
+    pr264-B DIFF m121.mil
+    pr264-B DIFF m122.mil
+    pr264-B DIFF m123.mil
+    pr264-B DIFF m124.mil
+    pr264-B DIFF m125.mil
+    pr264-B DIFF m126.mil
+    pr264-B DIFF m127.mil
+    pr264-B DIFF m129.mil
+    pr264-B DIFF m130.mil
+    pr264-B DIFF m131.mil
+    pr264-B DIFF m132.mil
+    pr264-B DIFF m133.mil
+    pr264-B DIFF m135.mil
+    pr264-B DIFF m136.mil
+    pr264-B DIFF m137.mil
+    pr264-B DIFF m152.mil
+    pr264-B DIFF m153.mil
+    pr264-B DIFF m155.mil
+    pr264-B DIFF m156.mil
+    pr264-B INFO status changes (ref -> this):
+    pr264-B INFO   m021.mil OK -> PARSE_FAIL
+    pr264-B INFO   m052.mil OK -> PARSE_FAIL
+    pr264-B INFO   m100.mil OK -> PARSE_FAIL
+    pr264-B INFO   m105.mil OK -> PARSE_FAIL
+    pr264-B INFO   m128.mil OK -> PARSE_FAIL
+    pr264-B INFO   m134.mil OK -> PARSE_FAIL
+    pr264-B INFO   m154.mil COMMIT_FAIL -> OK
+    pr264-B INFO   cli m021 list: ref=[0 7557fc2d645fc6ac3c64dbbb8b1a3f5b6b3ebbd5767a7edf248ac0e3cf6c9acf] this=[1 e83c508597efcfb08080d9135b2576df15627fabfd864daa2a4c635cae533845]
+    pr264-B INFO   cli m052 list: ref=[0 adc3de41ec62f3875f6c6bbb3b6b91009b17ef574b3d4771640b8728c06df229] this=[1 8887b929f65606f3781952db6771e74ab73bb00956bd63ed6384338be83b23e4]
+    pr264-B INFO   cli m100 list: ref=[0 baaa25b6650d6ace1c871a34ee9a1e88ae21f1b3bb3d0168f0ec12dfe16fbc8b] this=[1 74b5deb53204c674f3ca26f809e6e378b1cc832cda67b76c8a9fe48087715b1a]
+    pr264-B INFO   cli m105 list: ref=[0 7b044fa318e271afa361ca06394fd50aa3607fb005c3769de9869beba3bdaedf] this=[1 a13308a8bc4a1137044dcabceeed82f8c63ecbd36ea117e2e7b76f8f2d8c1f7f]
+    pr264-B INFO   cli m128 list: ref=[0 92687b444a18f3bb26321271ce8e887c80f2fe135be67b535cab60e0ac81264e] this=[1 92651d7ec58e8938c8f89458aced96b06af617089d6d3bc2d9561d71d55f541b]
+    pr264-B INFO   cli m134 list: ref=[0 b133317d9c160d98344c9933d108f1087d4f7c2a1990cd49351a17667a4cdbee] this=[1 136b854e9ef42d313c24d33438650e14c18cf1dc7329f999ccd04202a4c21eb8]
+    pr264-B INFO cli lines differing from ref: 6 (expected only for files the ref cannot parse)
+TIER TOTAL: pass=3 fail=54 info=3 tool=4 superseded=2 probe-files=64 src=/Users/nayte/.local/share/anvil/v060/verify/archive finished=2026-12-12T12:57:02Z
